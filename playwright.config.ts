@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 // En el entorno de Claude Code el Chromium viene preinstalado aquí; en CI lo instala Playwright.
-const chromiumLocal = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const chromiumLocal = "/opt/pw-browsers/chromium";
 
 export default defineConfig({
   testDir: "tests/e2e",
