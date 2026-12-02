@@ -9,16 +9,26 @@ import "./globals.css";
 
 // Las fuentes van dentro de la app (no se cargan desde Google) por RGPD.
 
+const TITULO = "autonomIA Lab — Tu negocio, con su propia app";
+const DESCRIPCION =
+  "Aplicaciones sencillas para bares, entrenadores y negocios de Sevilla: te la montamos en una semana, te la explicamos y la mantenemos. Sin permanencia.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://autonomialab.es"),
-  title: "autonomIA Lab — Esto puede hacer la IA por tu negocio",
-  description:
-    "Que tus clientes no tengan que esperar. Que te ahorres tiempo y dinero. Que tus tareas se hagan solas. Habla con un asesor y te decimos cómo.",
+  title: TITULO,
+  description: DESCRIPCION,
+  alternates: { canonical: "/" },
+  // Imagen para WhatsApp y redes (public/og.jpg, 1200×630; se rehace con la portada si cambia el texto).
   openGraph: {
     type: "website",
     locale: "es_ES",
     siteName: "autonomIA Lab",
+    url: "/",
+    title: TITULO,
+    description: DESCRIPCION,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "autonomIA Lab — Tu negocio, con su propia app." }],
   },
+  twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: ["/og.jpg"] },
 };
 
 export const viewport: Viewport = {

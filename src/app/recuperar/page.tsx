@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FormularioCuenta } from "@/components/FormularioCuenta";
 import { PantallaCuenta } from "@/components/PantallaCuenta";
 
-export const metadata: Metadata = { title: "Recuperar contraseña — autonomIA Lab" };
+export const metadata: Metadata = { title: "Recuperar contraseña — autonomIA Lab", robots: { index: false } };
 
 export default function Recuperar() {
   return (

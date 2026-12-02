@@ -9,6 +9,7 @@ import styles from "./servicios.module.css";
 
 export const metadata: Metadata = {
   title: "Nuestros servicios — autonomIA Lab",
+  alternates: { canonical: "/servicios/" },
   description:
     "Agentes de IA, automatizaciones, aplicaciones web y CRM a medida, páginas web profesionales y mantenimiento para autónomos, pymes y empresas en España.",
 };
