@@ -11,6 +11,8 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await page.goto("/");
   await expect(page.getByLabel("autonomIA Lab").first()).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu negocio, con su propia app.");
+  await expect(page).toHaveTitle("autonomIA Lab | Compite como los grandes");
+  await expect(page.getByText("Compite como los grandes")).toHaveCount(2); // arriba y en el pie
   await expect(page.getByText("Montada en una semana y con alguien que te responde.")).toBeVisible();
   await expect(page.getByPlaceholder("Contraseña")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/34605288673\?text=/);

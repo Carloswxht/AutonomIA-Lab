@@ -39,6 +39,7 @@ La web de la empresa en **`https://autonomialab.es`** (GitHub Pages, repositorio
 
 ## Técnica de la web
 - Next.js 16.4.6 (App Router; 24 oct: de la 16.4.0 a la 16.4.3 y 2 dic: a la 16.4.6, por avisos de seguridad que no afectaban a la web fija pero paran la compilación; `npm audit` a 0, revisarlo de vez en cuando) + TypeScript con `output: "export"` (páginas fijas en `out/`), `trailingSlash: true`. Sin servidor: el navegador habla con Supabase con la clave publicable (`src/lib/supabase/cliente.ts`; nunca la `service_role`).
+- **Lema (3 dic, como en Facebook): «Compite como los grandes»** bajo la marca en la portada y en el pie (`MarcaConLema`, `LEMA` en `src/components/Marca.tsx`), en el título («autonomIA Lab | Compite como los grandes») y en la imagen para compartir.
 - Buscadores y WhatsApp (2 dic): título y descripción en `layout.tsx`, imagen para compartir `public/og.jpg` (1200×630, rehacerla si cambia la portada), `src/app/sitemap.ts` (portada y servicios) y `src/app/robots.ts`; las páginas legales llevan noindex hasta tener su texto.
 - Acciones de los formularios en el navegador (`src/app/acciones.ts`, `src/app/admin/acciones.ts`); `<ConSesion>` y `useYo()` (`src/lib/sesion.tsx`) comprueban la sesión en cada página con `yo_autonomialab`; cada función de la base vuelve a comprobar quién llama. Catálogo de productos en `src/lib/productos.ts`.
 - Campos de correo `type="text"` + `inputMode="email"` (con `type="email"` el móvil no deja enviar el punto final del dictado; la acción y la base lo quitan).

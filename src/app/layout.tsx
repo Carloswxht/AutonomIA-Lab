@@ -9,9 +9,9 @@ import "./globals.css";
 
 // Las fuentes van dentro de la app (no se cargan desde Google) por RGPD.
 
-const TITULO = "autonomIA Lab — Tu negocio, con su propia app";
+const TITULO = "autonomIA Lab | Compite como los grandes";
 const DESCRIPCION =
-  "Aplicaciones sencillas para bares, entrenadores y negocios de Sevilla: te la montamos en una semana, te la explicamos y la mantenemos. Sin permanencia.";
+  "Tu negocio, con su propia app. Aplicaciones sencillas para bares, entrenadores y negocios de Sevilla: te la montamos en una semana, te la explicamos y la mantenemos. Sin permanencia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://autonomialab.es"),
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: "/",
     title: TITULO,
     description: DESCRIPCION,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "autonomIA Lab — Tu negocio, con su propia app." }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "autonomIA Lab | Compite como los grandes. Tu negocio, con su propia app." }],
   },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: ["/og.jpg"] },
 };

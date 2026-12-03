@@ -35,3 +35,36 @@
     opacity: 0;
   }
 }
+
+.conLema {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Lema bajo la marca: mono, en mayúsculas espaciadas y con rayas finas a los lados (como el antiguo sello). */
+.lema {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.lema::before,
+.lema::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* El espacio de más compensa el letter-spacing de la última letra. */
+.lema::after {
+  margin-left: -0.24em;
+}

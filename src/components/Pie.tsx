@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Marca } from "./Marca";
+import { MarcaConLema } from "./Marca";
 import styles from "./Pie.module.css";
 
 export const CORREO = "hola@autonomialab.es";
@@ -8,7 +8,7 @@ export const CORREO = "hola@autonomialab.es";
 export function Pie() {
   return (
     <footer className={styles.pie}>
-      <Marca />
+      <MarcaConLema />
       <nav aria-label="Legal" className={styles.legal}>
         <Link href="/aviso-legal">Aviso legal</Link>
         <Link href="/privacidad">Política de privacidad</Link>

@@ -9,3 +9,16 @@ export function Marca() {
     </span>
   );
 }
+
+/** Lema de la marca (Carlos, 3 dic: como en Facebook, «autonomIA Lab | Compite como los grandes»). */
+export const LEMA = "Compite como los grandes";
+
+/** Marca con el lema debajo, como un sello: portada y pie. */
+export function MarcaConLema() {
+  return (
+    <span className={styles.conLema}>
+      <Marca />
+      <span className={styles.lema}>{LEMA}</span>
+    </span>
+  );
+}
