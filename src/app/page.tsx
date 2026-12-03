@@ -1,5 +1,5 @@
 import { Apps, Garantia } from "@/components/Apps";
-import { Marca } from "@/components/Marca";
+import { MarcaConLema } from "@/components/Marca";
 import { enlaceWhatsApp } from "@/lib/contacto";
 import { PERFILES } from "@/lib/servicios";
 import { ReenviarEnlace } from "./ReenviarEnlace";
@@ -21,7 +21,7 @@ export default function Portada() {
     <>
       <ReenviarEnlace />
       <header className={styles.arriba}>
-        <Marca />
+        <MarcaConLema />
       </header>
 
       <main>
