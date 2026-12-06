@@ -21,8 +21,9 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await expect(page.getByRole("heading", { name: "Pruébalas ahora" })).toBeInViewport();
   await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute("href", "https://carta.autonomialab.es");
   await expect(page.getByRole("link", { name: "Ver la demo de Gymbro" })).toHaveAttribute("href", "https://gymbro.autonomialab.es");
+  await expect(page.getByRole("link", { name: "Ver la demo de SueloPro" })).toHaveAttribute("href", "https://suelos.autonomialab.es");
   await expect(page.getByText("Desde 59 €/mes · Sin permanencia · 15 días de prueba")).toBeVisible();
-  await expect(page.getByText("Pruébala", { exact: true })).toHaveCount(2);
+  await expect(page.getByText("Pruébala", { exact: true })).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "Sin letra pequeña" })).toBeVisible();
   await expect(page.getByText("Si algo falla, lo arreglamos en 24 horas")).toBeVisible();
   for (const [nombre, clave] of [["Autónomos", "autonomos"], ["Pymes", "pymes"], ["Empresas", "empresas"]])
