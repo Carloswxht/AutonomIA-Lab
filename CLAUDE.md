@@ -4,6 +4,11 @@
 
 > **Manda `PLATAFORMA.md`** (bases comunes de todos los repositorios; **la copia maestra es la de este repositorio** y solo se cambia desde aquí). Donde este archivo contradiga a `PLATAFORMA.md`, gana `PLATAFORMA.md`. Al cambiar las bases: subir su versión y dejar la misma copia en `gymbro`, `multibar-platform`, `SueloPro` y `Sueloslagiralda-web` con un PR en cada uno (`add_repo` con acceso `push`).
 
+**Revisión al empezar cada sesión (Carlos, 6 dic), antes de contestar lo primero que pida:**
+1. `list_repos` (sin filtro) y comparar con el registro de productos de `PLATAFORMA.md`: un repositorio nuevo con `PLATAFORMA.md` o `CLAUDE.md` de autonomIA Lab que no esté registrado = producto nuevo.
+2. Leer (clon de solo lectura) el apartado «Para llevar a las bases» del `CLAUDE.md` de cada repositorio del registro y de los nuevos, y quedarse con lo que aún no esté en las bases ni en la web.
+3. Si hay algo, decírselo a Carlos en una línea al principio de la respuesta («Hay un producto nuevo sin registrar: X. ¿Lo registramos?» o «SueloPro pide llevar a las bases: …. ¿Lo hago?») y seguir con lo que preguntó. Si no hay nada, no decir nada.
+
 Responde SIEMPRE en español. Quien habla es Carlos, fundador. **Trabaja solo desde un móvil Android** (sesiones en la nube): respuestas cortas, claras y con el resultado primero. Nada de pedirle que ejecute comandos: tú lo haces todo. Carlos dicta por voz: interpretar la intención, no el literal. Cuando tenga que tocar paneles (Supabase, DonDominio, GitHub, Resend…), guiarle paso a paso, darle los enlaces en bloques de código y pedirle captura.
 
 ## Qué es este repositorio
