@@ -92,6 +92,13 @@ export const PRODUCTOS_EN_MARCHA: ProductoServicio[] = [
     precio: "Desde 19 €/mes · Sin permanencia · 15 días de prueba",
     url: "https://gymbro.autonomialab.es",
   },
+  {
+    // Sin precio publicado todavía (Carlos lo decide en la Fase 5 de SueloPro): no inventarlo.
+    nombre: "SueloPro",
+    para: "Empresas de suelos",
+    resumen: "Presupuestos en PDF, obras, agenda, cobros y fotos en un panel para tu equipo, y un simulador para que tu cliente vea su suelo antes de decidir.",
+    url: "https://suelos.autonomialab.es",
+  },
 ];
 
 /** Lo que ofrecemos a cualquier cliente, debajo de las apps (Carlos, 26 oct). */

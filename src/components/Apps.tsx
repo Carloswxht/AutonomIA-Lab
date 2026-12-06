@@ -1,7 +1,7 @@
 import { GARANTIA, PRODUCTOS_EN_MARCHA } from "@/lib/servicios";
 import styles from "./Apps.module.css";
 
-/** «Pruébalas ahora»: MultiBar y Gymbro con su precio y su demo. Va en la portada y en /servicios/. */
+/** «Pruébalas ahora»: las apps en marcha (PRODUCTOS_EN_MARCHA) con su precio, si lo hay, y su demo. Va en la portada y en /servicios/. */
 export function Apps({ id = "apps" }: { id?: string }) {
   return (
     <section id={id} className={styles.bloque} aria-labelledby={`${id}-titulo`}>

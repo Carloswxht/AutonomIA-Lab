@@ -2,7 +2,12 @@
 
 @PLATAFORMA.md
 
-> **Manda `PLATAFORMA.md`** (bases comunes de todos los repositorios; **la copia maestra es la de este repositorio** y solo se cambia desde aquí). Donde este archivo contradiga a `PLATAFORMA.md`, gana `PLATAFORMA.md`. Al cambiar las bases: subir su versión y dejar la misma copia en `gymbro` y `multibar-platform` con un PR en cada uno (`add_repo` con acceso `push`).
+> **Manda `PLATAFORMA.md`** (bases comunes de todos los repositorios; **la copia maestra es la de este repositorio** y solo se cambia desde aquí). Donde este archivo contradiga a `PLATAFORMA.md`, gana `PLATAFORMA.md`. Al cambiar las bases: subir su versión y dejar la misma copia en `gymbro`, `multibar-platform`, `SueloPro` y `Sueloslagiralda-web` con un PR en cada uno (`add_repo` con acceso `push`).
+
+**Revisión al empezar cada sesión (Carlos, 6 dic), antes de contestar lo primero que pida:**
+1. `list_repos` (sin filtro) y comparar con el registro de productos de `PLATAFORMA.md`: un repositorio nuevo con `PLATAFORMA.md` o `CLAUDE.md` de autonomIA Lab que no esté registrado = producto nuevo.
+2. Leer (clon de solo lectura) el apartado «Para llevar a las bases» del `CLAUDE.md` de cada repositorio del registro y de los nuevos, y quedarse con lo que aún no esté en las bases ni en la web.
+3. Si hay algo, decírselo a Carlos en una línea al principio de la respuesta («Hay un producto nuevo sin registrar: X. ¿Lo registramos?» o «SueloPro pide llevar a las bases: …. ¿Lo hago?») y seguir con lo que preguntó. Si no hay nada, no decir nada.
 
 Responde SIEMPRE en español. Quien habla es Carlos, fundador. **Trabaja solo desde un móvil Android** (sesiones en la nube): respuestas cortas, claras y con el resultado primero. Nada de pedirle que ejecute comandos: tú lo haces todo. Carlos dicta por voz: interpretar la intención, no el literal. Cuando tenga que tocar paneles (Supabase, DonDominio, GitHub, Resend…), guiarle paso a paso, darle los enlaces en bloques de código y pedirle captura.
 
@@ -39,6 +44,7 @@ La web de la empresa en **`https://autonomialab.es`** (GitHub Pages, repositorio
 
 ## Técnica de la web
 - Next.js 16.4.6 (App Router; 24 oct: de la 16.4.0 a la 16.4.3 y 2 dic: a la 16.4.6, por avisos de seguridad que no afectaban a la web fija pero paran la compilación; `npm audit` a 0, revisarlo de vez en cuando) + TypeScript con `output: "export"` (páginas fijas en `out/`), `trailingSlash: true`. Sin servidor: el navegador habla con Supabase con la clave publicable (`src/lib/supabase/cliente.ts`; nunca la `service_role`).
+- **Productos en la web (6 dic):** MultiBar, Gymbro y SueloPro (`suelos.autonomialab.es`, sin precio publicado: no inventarlo) en `PRODUCTOS_EN_MARCHA` (`src/lib/servicios.ts`, bloque «Pruébalas ahora») y en `src/lib/productos.ts` (clave = `comun.negocios.tipo`: «Tus aplicaciones» y enlaces de `/admin`). Un producto nuevo se registra con «registra el producto X» (paso 8 del alta en `PLATAFORMA.md`): leer su `CLAUDE.md` («Para llevar a las bases») y hacer bases + web de una vez.
 - **Lema (3 dic, como en Facebook): «Compite como los grandes»** bajo la marca en la portada y en el pie (`MarcaConLema`, `LEMA` en `src/components/Marca.tsx`), en el título («autonomIA Lab | Compite como los grandes») y en la imagen para compartir.
 - Buscadores y WhatsApp (2 dic): título y descripción en `layout.tsx`, imagen para compartir `public/og.jpg` (1200×630, rehacerla si cambia la portada), `src/app/sitemap.ts` (portada y servicios) y `src/app/robots.ts`; las páginas legales llevan noindex hasta tener su texto.
 - Acciones de los formularios en el navegador (`src/app/acciones.ts`, `src/app/admin/acciones.ts`); `<ConSesion>` y `useYo()` (`src/lib/sesion.tsx`) comprueban la sesión en cada página con `yo_autonomialab`; cada función de la base vuelve a comprobar quién llama. Catálogo de productos en `src/lib/productos.ts`.
