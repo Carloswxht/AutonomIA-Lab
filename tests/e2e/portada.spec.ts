@@ -32,7 +32,7 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await expect(pie.getByRole("link", { name: "Aviso legal" })).toHaveAttribute("href", "/aviso-legal/");
   await expect(pie.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad/");
   await expect(pie.getByRole("link", { name: "Política de cookies" })).toHaveAttribute("href", "/cookies/");
-  await expect(pie.getByRole("link", { name: "hola@autonomialab.es" })).toHaveAttribute("href", "mailto:hola@autonomialab.es");
+  await expect(pie.getByText("hola@autonomialab.es")).toHaveCount(0); // apagado hasta que exista el buzón
   await expect(pie.getByRole("link", { name: "Acceso miembros" })).toHaveAttribute("href", "/entrar/");
   await sinScrollLateral(page);
   await page.evaluate(() => window.scrollTo(0, 0));
