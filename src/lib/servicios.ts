@@ -99,6 +99,13 @@ export const PRODUCTOS_EN_MARCHA: ProductoServicio[] = [
     resumen: "Presupuestos en PDF, obras, agenda, cobros y fotos en un panel para tu equipo, y un simulador para que tu cliente vea su suelo antes de decidir.",
     url: "https://suelos.autonomialab.es",
   },
+  {
+    // Sin precio publicado todavía: no inventarlo. Ficha de su CLAUDE.md («Para llevar a las bases», 13 dic).
+    nombre: "Turnos",
+    para: "Conserjería, limpieza y seguridad",
+    resumen: "Pregunta en voz alta quién está en cada sitio y qué huecos hay: Turnos te lo dice y te lo lee.",
+    url: "https://turnos.autonomialab.es",
+  },
 ];
 
 /** Lo que ofrecemos a cualquier cliente, debajo de las apps (Carlos, 26 oct). */
