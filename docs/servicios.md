@@ -21,6 +21,7 @@ Lista decidida por Carlos (21 oct). Precios **sin definir**: no ponerlos en la w
 - **MultiBar**: cartas digitales y pedidos para bares (en marcha, `carta.autonomialab.es`).
 - **Gymbro**: rutinas y entrenos para gimnasios (en marcha, `gymbro.autonomialab.es`).
 - **SueloPro**: panel para empresas de suelos (presupuestos con PDF, obras, agenda, cobros, fotos, equipo) y simulador del suelo con foto (en marcha desde el 6 dic, `suelos.autonomialab.es`; repositorio `SueloPro`; primer cliente Suelos La Giralda; precio sin definir).
+- **Turnos**: cuadrantes de turnos con preguntas por voz para conserjería, limpieza y seguridad (en marcha desde el 13 dic, `turnos.autonomialab.es`; repositorio `Turnos`; cliente de muestra Timón; precio sin definir).
 - **Reservas y citas online** (por hacer): peluquerías, clínicas, talleres, restaurantes; con recordatorios.
 - **Panel de datos** para el dueño (por hacer): ventas, horas punta, clientes que vuelven.
 - **Control de horario** del personal (por hacer; demo en `prototipos/aplicaciones.html`). Antes de venderlo: verificar

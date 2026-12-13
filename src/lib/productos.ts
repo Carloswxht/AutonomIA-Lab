@@ -23,6 +23,12 @@ export const PRODUCTOS: Producto[] = [
     descripcion: "Presupuestos, obras, agenda y cobros para empresas de suelos.",
     url: "https://suelos.autonomialab.es",
   },
+  {
+    clave: "turnos",
+    nombre: "Turnos",
+    descripcion: "Cuadrantes de turnos con preguntas por voz para conserjería, limpieza y seguridad.",
+    url: "https://turnos.autonomialab.es",
+  },
 ];
 
 export const producto = (clave: string): Producto =>
