@@ -20,7 +20,7 @@
 
   --font-titulo: "Space Grotesk", system-ui, sans-serif;
   --font-cuerpo: "Work Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "autonomIA Mono", ui-monospace, monospace;
 }
 
 *,
@@ -85,12 +85,42 @@ a {
   font-size: 0.9rem;
 }
 
-/* Marca (Carlos, 16 dic): la primera «a» de autonomIA Lab es la «a» redonda (a.alt01 de IBM Plex Mono 600),
-   en una fuente de una sola letra hecha con fontTools desde @fontsource/ibm-plex-mono. */
+/* Fuentes (Carlos, 16 dic: «trabajemos siempre con la redonda»): todas las «a» de la web, con y sin tilde,
+   son la «a» redonda que ya traen las propias fuentes (Space Grotesk ss01, Work Sans ss06, IBM Plex Mono ss01).
+   Se hacen con scripts/fuentes-a-redonda.py desde las originales de Google Fonts (OFL, en src/fuentes/licencias/);
+   van dentro de la web (RGPD). La de IBM Plex Mono se llama «autonomIA Mono» porque la licencia reserva el nombre «Plex». */
 @font-face {
-  font-family: "Marca A";
-  src: url("../fuentes/marca-a-600.woff2") format("woff2");
+  font-family: "Space Grotesk";
+  src: url("../fuentes/space-grotesk-500-a-redonda.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fuentes/space-grotesk-600-a-redonda.woff2") format("woff2");
   font-weight: 600;
-  font-display: block;
-  unicode-range: U+0061;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fuentes/work-sans-400-a-redonda.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fuentes/work-sans-600-a-redonda.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "autonomIA Mono";
+  src: url("../fuentes/autonomia-mono-600-a-redonda.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }

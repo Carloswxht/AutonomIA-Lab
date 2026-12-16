@@ -1,13 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/work-sans/400.css";
-import "@fontsource/work-sans/600.css";
-import "@fontsource/ibm-plex-mono/600.css";
 import { Pie } from "@/components/Pie";
 import "./globals.css";
 
-// Las fuentes van dentro de la app (no se cargan desde Google) por RGPD.
+// Las fuentes van dentro de la app (no se cargan desde Google) por RGPD, con la «a» redonda (globals.css).
 
 const TITULO = "autonomIA Lab | Compite como los grandes";
 const DESCRIPCION =
