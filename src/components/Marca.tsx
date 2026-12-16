@@ -1,10 +1,11 @@
 import styles from "./Marca.module.css";
 
-/** Marca en pantalla: [autonomIA Lab] con cursor parpadeante. */
+/** Marca en pantalla: [autonomIA Lab] con cursor parpadeante; la primera «a» es la redonda (Carlos, 16 dic). */
 export function Marca() {
   return (
     <span className={styles.marca} aria-label="autonomIA Lab">
-      autonomIA Lab
+      <span className={styles.aRedonda} aria-hidden="true">a</span>
+      <span aria-hidden="true">utonomIA Lab</span>
       <span className={styles.cursor} aria-hidden="true" />
     </span>
   );

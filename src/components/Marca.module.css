@@ -5,6 +5,10 @@
   color: var(--blue-bright);
 }
 
+.aRedonda {
+  font-family: "Marca A", var(--font-mono);
+}
+
 .marca::before {
   content: "[";
   color: var(--text-faint);

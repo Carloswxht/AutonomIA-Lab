@@ -84,3 +84,13 @@ a {
   color: var(--text-faint, #6b7280);
   font-size: 0.9rem;
 }
+
+/* Marca (Carlos, 16 dic): la primera «a» de autonomIA Lab es la «a» redonda (a.alt01 de IBM Plex Mono 600),
+   en una fuente de una sola letra hecha con fontTools desde @fontsource/ibm-plex-mono. */
+@font-face {
+  font-family: "Marca A";
+  src: url("../fuentes/marca-a-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+  unicode-range: U+0061;
+}

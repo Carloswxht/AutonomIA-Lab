@@ -1,6 +1,6 @@
 # PLATAFORMA · las bases de todo el plan de autonomIA Lab
 
-> **Versión de las bases: 20 (13 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
+> **Versión de las bases: 21 (16 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
 >
 > **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web`, `Turnos` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab` y solo se cambia allí; cada repositorio se copia la maestra él mismo. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
 
@@ -92,6 +92,11 @@
 ## Decisiones del 13 dic (Carlos): Turnos, y la IA con datos personales
 - **Nuevo producto registrado: Turnos** (asistente de turnos por voz para empresas con cuadrantes: conserjería, limpieza, seguridad). Repositorio `Carloswxht/Turnos`, `turnos.autonomialab.es`, carpeta `turnos`, sufijo `_turnos`, enlace de cada empresa `?e=slug`. Precio sin decidir (no inventarlo).
 - **Regla para todo producto que use una IA (p. ej. la API de Claude):** la clave de la API **solo como secreto de Supabase** (Edge Function), nunca en un repositorio ni en la web; y a la IA se le mandan **solo los datos mínimos del negocio que pregunta** (nunca los de otro negocio). Que la privacidad del producto lo diga (revisarlo con el asesor).
+
+## Decisiones del 16 dic (Carlos): la «a» redonda de la marca
+- **La primera «a» de la marca `[autonomIA Lab]` es la «a» redonda** (la de una sola panza con el palito a la derecha, como la escrita a mano), en todos los sitios donde sale la marca con su letra (IBM Plex Mono 600): webs, paneles de plataforma, pies «Creado por autonomIA Lab» con la marca e imágenes. Las demás «a» («Lab») no cambian.
+- Cómo: la letra viene en IBM Plex Mono (su glifo `a.alt01`), pero las copias web de la fuente no la traen. Hay una fuente de **una sola letra** lista para usar: `https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/src/fuentes/marca-a-600.woff2` (cópiala dentro de tu repositorio, no la cargues desde fuera). Se declara como `@font-face { font-family: "Marca A"; src: url(…/marca-a-600.woff2); font-weight: 600; }` y la primera letra va en su propio elemento con `font-family: "Marca A", "IBM Plex Mono", monospace` (el resto, igual que antes; para lectores de pantalla, `aria-label="autonomIA Lab"`).
+- Los correos no cambian (los programas de correo no cargan fuentes propias).
 
 ## Repositorios, dominios y sesiones
 - `Carloswxht/multibar-platform` → MultiBar, `https://carta.autonomialab.es` (GitHub Pages).
