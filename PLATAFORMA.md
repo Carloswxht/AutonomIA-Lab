@@ -1,6 +1,6 @@
 # PLATAFORMA · las bases de todo el plan de autonomIA Lab
 
-> **Versión de las bases: 22 (17 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
+> **Versión de las bases: 23 (18 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
 >
 > **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web`, `Turnos` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab` y solo se cambia allí; cada repositorio se copia la maestra él mismo. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
 
@@ -108,6 +108,12 @@ Origen: en Gymbro, en pleno entreno de pierna, al salir a otra app y volver sal�
 5. **Aviso de fallos:** la app guarda sus errores (sin datos personales: versión, pantalla, mensaje) en una tabla de su carpeta, para enterarnos antes que el cliente. Antes de crearla, mirar si otro producto ya lo tiene (Regla 2) y seguir su forma.
 6. **Publicar por fases y poder volver atrás:** un cambio grande lo prueba Carlos unos días antes de que llegue a los clientes, y siempre se puede volver a la versión anterior en minutos (etiqueta `…-estable` de la última buena).
 - **Cómo se pone en marcha:** al copiarse estas bases, cada sesión **no lo hace sola**: revisa su producto contra los 6 puntos, apunta lo que le falta en sus pendientes (PR aparte, como dice «Cómo se actualiza este archivo») y se lo propone a Carlos en una línea («Calidad v22: me faltan 2, 3 y 5. ¿Lo hago?»). Lo hace con su «sí», empezando por los puntos 1 y 2.
+
+## Decisiones del 18 dic (Carlos): fallos aprendidos, una sola lista para todas las apps
+Lo que aprende una app lo saben todas, para no repetir el mismo fallo. Tres sitios, cada uno con su papel:
+1. **Cada producto, en su `CLAUDE.md`:** al arreglar un fallo que pueda pasar en otras apps, lo apunta en el apartado **«Fallos para las bases»** (qué pasó, por qué, qué regla lo evita y cómo probarlo).
+2. **La lista común:** `docs/fallos-aprendidos.md` del repositorio `AutonomIA-Lab` (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/docs/fallos-aprendidos.md`). Es la única oficial; solo la cambia la sesión de `autonomialab`, que recoge los apuntes del punto 1 al empezar cada sesión (junto con «Para llevar a las bases»). No se copia en los demás repositorios: se lee.
+3. **Regla para todas las sesiones:** al empezar y antes de publicar, leer las entradas nuevas de la lista común, comprobar si su app tiene el mismo riesgo y, si lo tiene, proponérselo a Carlos en una línea («Fallo F1 también puede pasar aquí en …. ¿Lo arreglo?»); arreglarlo con su «sí», con una prueba fija (bases v22, punto 4). Apuntar en su `CLAUDE.md` qué entradas ya revisó.
 
 ## Repositorios, dominios y sesiones
 - `Carloswxht/multibar-platform` → MultiBar, `https://carta.autonomialab.es` (GitHub Pages).

@@ -6,8 +6,8 @@
 
 **Revisión al empezar cada sesión (Carlos, 6 dic), antes de contestar lo primero que pida:**
 1. `list_repos` (sin filtro) y comparar con el registro de productos de `PLATAFORMA.md`: un repositorio nuevo con `PLATAFORMA.md` o `CLAUDE.md` de autonomIA Lab que no esté registrado = producto nuevo.
-2. Leer (solo leer: `add_repo` con acceso `read` o clon de solo lectura) el apartado «Para llevar a las bases» del `CLAUDE.md` de cada repositorio del registro y de los nuevos, y quedarse con lo que aún no esté en las bases ni en la web.
-3. Si hay algo, decírselo a Carlos en una línea al principio de la respuesta («Hay un producto nuevo sin registrar: X. ¿Lo registramos?» o «SueloPro pide llevar a las bases: …. ¿Lo hago?») y seguir con lo que preguntó. Si no hay nada, no decir nada.
+2. Leer (solo leer: `add_repo` con acceso `read` o clon de solo lectura) los apartados «Para llevar a las bases» y «Fallos para las bases» del `CLAUDE.md` de cada repositorio del registro y de los nuevos, y quedarse con lo que aún no esté en las bases, en la web ni en `docs/fallos-aprendidos.md`.
+3. Si hay algo, decírselo a Carlos en una línea al principio de la respuesta («Hay un producto nuevo sin registrar: X. ¿Lo registramos?», «SueloPro pide llevar a las bases: …. ¿Lo hago?» o «Gymbro apunta un fallo nuevo: …. ¿Lo paso a la lista común?») y seguir con lo que preguntó. Si no hay nada, no decir nada.
 
 Responde SIEMPRE en español. Quien habla es Carlos, fundador. **Trabaja solo desde un móvil Android** (sesiones en la nube): respuestas cortas, claras y con el resultado primero. Nada de pedirle que ejecute comandos: tú lo haces todo. Carlos dicta por voz: interpretar la intención, no el literal. Cuando tenga que tocar paneles (Supabase, DonDominio, GitHub, Resend…), guiarle paso a paso, darle los enlaces en bloques de código y pedirle captura.
 
@@ -25,6 +25,7 @@ La web de la empresa en **`https://autonomialab.es`** (GitHub Pages, repositorio
 - **Bases v18 (13 dic):** cada repositorio se copia la maestra él mismo al empezar su sesión (esta sesión ya no abre PR en los demás) y regla 3 «todos ven a todos, cada uno solo cambia lo suyo». Esta última vez se dejó la v18 en los 6 repositorios desde aquí, para que aprendan la forma nueva.
 - **Bases v19 (13 dic):** cada sesión que vea bases nuevas se las copia y las **fusiona sola**, sin preguntar (solo `PLATAFORMA.md`, idéntico por md5). Esta vez solo se cambió la maestra: los demás repositorios se ponen al día solos (su primera vez aún con la regla de la v18, que pide el «sí» de Carlos).
 - **Bases v21 (16 dic):** «a» redonda en toda la web y en la marca (PR #28, publicado). **Bases v22 (17 dic):** «Calidad antes de producción» (6 puntos, tras el fallo del día cambiado en Gymbro); cada producto se revisa y lo propone con el «sí» de Carlos. La web ya cumple el 2 («comprobar»); le faltan el 5 (aviso de fallos) y revisar el 1 y el 3.
+- **Bases v23 (18 dic):** «fallos aprendidos»: cada producto apunta sus fallos en «Fallos para las bases» de su `CLAUDE.md`; esta sesión los pasa a la lista común `docs/fallos-aprendidos.md` (F1 Gymbro día cambiado, F2 dictado de correos, F3 orden al publicar) y todas la leen al empezar y antes de publicar.
 - **Pendientes pequeños:** buzón `hola@autonomialab.es` (quitado del pie el 7 dic con `MOSTRAR_CORREO = false` en `Pie.tsx`; ver «Correos»); textos legales (al tenerlos, quitar `noindex` y añadirlos al sitemap); Google Search Console (ofrecido); que MultiBar y Gymbro creen `es_dueno_<tipo>` (desde sus sesiones).
 
 ## Estado (23 oct)
