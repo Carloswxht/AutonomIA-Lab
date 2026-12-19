@@ -25,3 +25,10 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Por qué:** se publicó la web antes de aplicar el cambio de la base, y la web nueva llamaba a funciones que aún no existían.
 - **Regla:** primero se aplica el `.sql` en Supabase (siempre de forma que la web anterior siga funcionando) y después se fusiona el PR de la web.
 - **Cómo probarlo:** antes de fusionar, comprobar en la base que existen las funciones que la web nueva llama.
+
+## F4 · Turnos, 19 dic 2026: la app seguía con una versión vieja
+- **Qué pasó:** Carlos veía en Turnos pantallas de hace varias versiones, aunque ya se habían publicado otras.
+- **Por qué:** una web de páginas fijas abierta en una pestaña o instalada en el móvil no se recarga sola; si el móvil la mantiene en memoria horas o días, sigue con el código viejo.
+- **Regla:** cada app mira la versión publicada al volver a primer plano y cada pocos minutos (petición sin copia, `cache: 'no-store'`) y, si hay una nueva, se recarga sola una vez por versión, **nunca con un formulario o una tarea a medias** (ver F1).
+- **Cómo probarlo:** abrir la app, publicar una versión nueva (o simularla), volver a la app y comprobar que pasa a la nueva sin perder lo que se estaba haciendo (en Turnos, `herramientas/prueba-actualizar.js`).
+- **Dónde mirar en cada app:** todas (MultiBar carta y panel, Gymbro app y paneles, SueloPro panel, Turnos, y la web de autonomIA Lab, sobre todo el `/admin`).
