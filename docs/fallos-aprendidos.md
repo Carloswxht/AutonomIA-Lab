@@ -39,3 +39,17 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla:** medir sumando `window.scrollY`, volver a medir con `visualViewport` y `ResizeObserver`, y dejar aire al final de la lista.
 - **Cómo probarlo:** en Chromium a 390 px, deslizar la página, provocar un `resize` y comprobar que el último elemento se ve entero por encima de la barra (en Turnos, `finMes` en `herramientas/prueba-cuadrante-mes.js`).
 - **Dónde mirar en cada app:** toda pantalla con una lista o panel de alto calculado y barra fija abajo (MultiBar panel, Gymbro app, SueloPro panel, Turnos).
+
+## F6 · Turnos, 24 dic 2026: la marca de versión no se subía
+- **Qué pasó:** en Turnos, la app se recargaba en vano al abrirse y no detectaba las versiones nuevas (pasó de la v0.39 a la v0.44).
+- **Por qué:** la app compara su versión con la marca que lee del `index.html` publicado (F4); esa marca estaba en varios sitios y no se subía con cada versión.
+- **Regla:** la marca de versión sale de un solo sitio, o una prueba comprueba que todas coinciden antes de publicar.
+- **Cómo probarlo:** subir la versión y comprobar que todas las marcas coinciden y que la app detecta la nueva una sola vez (en Turnos, `herramientas/prueba-actualizar.js`).
+- **Dónde mirar en cada app:** toda app que tenga el aviso de versión nueva de F4.
+
+## F7 · Turnos, 24 dic 2026: «Atrás» del móvil salía de la app
+- **Qué pasó:** en Turnos, al dar «Atrás» en el móvil la app se cerraba o volvía a páginas de antes (la entrada, Google) en lugar de a la pantalla anterior.
+- **Por qué:** en una web de una sola página, la app cambiaba de pantalla o abría hojas sin apuntarlo en el historial del navegador.
+- **Regla (bases v27):** cada cosa que se abre apunta una entrada (`history.pushState`) y, al cerrarse desde la app, se quita; las entradas de antes de una recarga se saltan.
+- **Cómo probarlo:** en Chromium a 390 px, abrir pantallas y hojas, dar atrás varias veces y comprobar que cierra la hoja y vuelve en orden sin salir de la app (en Turnos, prueba `atras` en `herramientas/prueba-cuadrante-mes.js`; la pieza está en `js/ui.js`).
+- **Dónde mirar en cada app:** todas (app, panel del dueño y `/plataforma/`).
