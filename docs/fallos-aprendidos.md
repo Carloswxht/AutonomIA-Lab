@@ -32,3 +32,10 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla:** cada app mira la versión publicada al volver a primer plano y cada pocos minutos (petición sin copia, `cache: 'no-store'`) y, si hay una nueva, se recarga sola una vez por versión, **nunca con un formulario o una tarea a medias** (ver F1).
 - **Cómo probarlo:** abrir la app, publicar una versión nueva (o simularla), volver a la app y comprobar que pasa a la nueva sin perder lo que se estaba haciendo (en Turnos, `herramientas/prueba-actualizar.js`).
 - **Dónde mirar en cada app:** todas (MultiBar carta y panel, Gymbro app y paneles, SueloPro panel, Turnos, y la web de autonomIA Lab, sobre todo el `/admin`).
+
+## F5 · Turnos, 19 dic 2026: lo último de la lista quedaba bajo la barra de abajo
+- **Qué pasó:** en Turnos, una lista que llena la pantalla hasta la barra de abajo crecía de más y lo último quedaba tapado por la barra.
+- **Por qué:** su alto se calculaba con `getBoundingClientRect().top` en cada `resize`. En Android, al deslizar se esconde la barra de Chrome y salta `resize`; con la página ya deslizada, la medida salía mal.
+- **Regla:** medir sumando `window.scrollY`, volver a medir con `visualViewport` y `ResizeObserver`, y dejar aire al final de la lista.
+- **Cómo probarlo:** en Chromium a 390 px, deslizar la página, provocar un `resize` y comprobar que el último elemento se ve entero por encima de la barra (en Turnos, `finMes` en `herramientas/prueba-cuadrante-mes.js`).
+- **Dónde mirar en cada app:** toda pantalla con una lista o panel de alto calculado y barra fija abajo (MultiBar panel, Gymbro app, SueloPro panel, Turnos).
