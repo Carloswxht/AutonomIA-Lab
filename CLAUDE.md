@@ -29,6 +29,7 @@ La web de la empresa en **`https://autonomialab.es`** (GitHub Pages, repositorio
 - **Bases v24 (19 dic):** el dueño de cada negocio sube su logo desde su panel en todas las apps (Storage `logos-<tipo>`, Edge Function `subir-logo-<tipo>`, como MultiBar; solo `https` en la base; se usa en app, entrada, icono, correos, PDF y avisos). Revisión del 19 dic: ninguna app lo permitía al dueño.
 - **Lista de fallos (19 dic):** F4 de Turnos (app con versión vieja) añadido (PR #32). **Bases v25:** la lista de fallos se publica sola, sin pedir el «sí» (solo ese archivo).
 - **Bases v26 (19 dic):** prohibido borrar datos de la base en todas las apps (estado, `revoke` o carpeta de archivo; si hay que borrar, lo pega Carlos) y limpieza del código por partes en cada hito, nunca rehacer desde cero (la limpieza no toca la base).
+- **Lista de fallos (24 dic):** F5 de Turnos (lista bajo la barra de abajo) añadido (PR #35). **Bases v27 (24 dic):** el botón de atrás funciona como en una app normal en todas las apps (obligatorio; cada sesión lo revisa y lo propone). Producto nuevo: al empezar la sesión, preguntar a Carlos «¿Lo subo ya a la plataforma y a la página web?» y esperar su respuesta (Carlos, 24 dic: nada automático).
 - **Pendientes pequeños:** buzón `hola@autonomialab.es` (quitado del pie el 7 dic con `MOSTRAR_CORREO = false` en `Pie.tsx`; ver «Correos»); textos legales (al tenerlos, quitar `noindex` y añadirlos al sitemap); Google Search Console (ofrecido); que MultiBar y Gymbro creen `es_dueno_<tipo>` (desde sus sesiones).
 
 ## Estado (23 oct)
