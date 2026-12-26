@@ -95,3 +95,10 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla:** nunca inventar el nombre con el correo (bases v22, punto 1); si falta, decir «Sin nombre» y dejar ponérselo.
 - **Cómo probarlo:** dar acceso sin nombre y comprobar que sale «Sin nombre» y que se puede editar (en Turnos, `NOMBRE_MIEMBRO_OK`).
 - **Dónde mirar en cada app:** toda alta de personas por correo (personal, socios, trabajadores, miembros de la web).
+
+## F14 · Turnos, 26 dic 2026: sin conexión, la app no abría
+- **Qué pasó:** en Turnos, sin red la app se quedaba en «Cargando…» para todos los roles menos el conserje, y con la sesión caducada pedía la contraseña aunque la persona ya había entrado.
+- **Por qué:** al abrir se preguntaba a la base quién es la cuenta y, si no respondía, no había plan B; además, sin red `getSession()` de Supabase devuelve «sin sesión» tras unos 30 s y la app lo tomaba por «no ha entrado».
+- **Regla (bases v28, puntos 1, 2 y 7):** guardar en el móvil quién es la cuenta y sus últimos datos, abrir con eso y distinguir «no hay red» de «no hay sesión».
+- **Cómo probarlo:** abrir la app con cada rol con Supabase bloqueado, con la sesión viva y con la sesión caducada, y comprobar que enseña lo guardado con su aviso y no pide la contraseña.
+- **Dónde mirar en cada app:** todas (app, panel del dueño y `/plataforma/`), sobre todo la pantalla de arranque.
