@@ -53,3 +53,45 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla (bases v27):** cada cosa que se abre apunta una entrada (`history.pushState`) y, al cerrarse desde la app, se quita; las entradas de antes de una recarga se saltan.
 - **Cómo probarlo:** en Chromium a 390 px, abrir pantallas y hojas, dar atrás varias veces y comprobar que cierra la hoja y vuelve en orden sin salir de la app (en Turnos, prueba `atras` en `herramientas/prueba-cuadrante-mes.js`; la pieza está en `js/ui.js`).
 - **Dónde mirar en cada app:** todas (app, panel del dueño y `/plataforma/`).
+
+## F8 · Turnos, 25 dic 2026: una franja fija tapaba el botón de debajo
+- **Qué pasó:** en Turnos, una fila pegajosa (`position: sticky`, por encima y con fondo) tapaba media altura del botón que tenía debajo, y ninguna prueba lo vio.
+- **Por qué:** se le dio margen negativo por abajo para «comerse» el hueco; las pruebas solo miraban la franja al deslizar, no con la página arriba del todo.
+- **Regla:** lo fijo no lleva margen negativo hacia el contenido, y una prueba mide, con la página arriba del todo, que lo siguiente empieza después de la franja.
+- **Cómo probarlo:** en Chromium a 390 px, con la página arriba, comparar el borde de abajo de la franja con el de arriba de lo siguiente (en Turnos, `subMonta` en `herramientas/prueba-cuadrante-mes.js`).
+- **Dónde mirar en cada app:** toda cabecera, barra o fila fija (`sticky` o `fixed`).
+
+## F9 · Turnos, 25 dic 2026: la cabecera fija no se comportaba igual en todas las pantallas
+- **Qué pasó:** al fijar arriba la cabecera, varias pantallas sobraban 10–24 px: se movían «un pedazo» y paraban; en las que tienen una lista que se desliza por dentro, al llegar al final el dedo movía la página y en Android bailaba la barra de Chrome; y las pantallas hechas como hoja encima no tenían la regla y su título se iba.
+- **Por qué:** el cambio se hizo pensando en una pantalla y no en todas (hojas y listas internas incluidas).
+- **Regla:** lo fijo arriba se decide para todas las pantallas a la vez; una pantalla cuya lista se desliza por dentro no sobra ni un píxel (medir `scrollHeight − innerHeight` y restarlo), con `overscroll-behavior: contain` en la lista; y una prueba recorre las pantallas comprobando que lo fijo no se mueve.
+- **Cómo probarlo:** en Chromium a 390 px, abrir cada pantalla y hoja, deslizar hasta el final y comprobar que la página no se mueve y lo fijo sigue en su sitio (en Turnos, `encoge`, `fijos`, `mesFijo` y `turnoFijo` en `herramientas/prueba-cuadrante-mes.js`).
+- **Dónde mirar en cada app:** toda app con cabecera fija y listas que se deslizan por dentro.
+
+## F10 · Turnos, 26 dic 2026: el título se encogía con un deslizamiento que hacía la propia app
+- **Qué pasó:** en Turnos, el título se encoge al deslizar la lista; pero la app desliza sola al abrir (hasta hoy) y la cabecera salía siempre pequeña.
+- **Por qué:** la app no distinguía el deslizamiento que hace ella del que hace la persona.
+- **Regla:** lo que reacciona al deslizar distingue el que hace la app (marcarlo antes de mover) del que hace la persona.
+- **Cómo probarlo:** abrir la pantalla que se coloca sola y comprobar que la cabecera sale entera (en Turnos, `abreHoy` en `herramientas/prueba-cuadrante-mes.js`).
+- **Dónde mirar en cada app:** toda pantalla que se desliza sola al abrir (ir a hoy, al último pedido…) y tiene algo que cambia al deslizar.
+
+## F11 · Turnos, 26 dic 2026: la app volvía «donde estaba» horas después
+- **Qué pasó:** en Turnos, la app guardaba la pantalla y por dónde iba la lista durante 12 h; horas después, el mes abría en el día 1 en lugar de en hoy.
+- **Por qué:** recordar la posición sirve para una vuelta corta, no para el día siguiente.
+- **Regla:** recordar la posición solo para una vuelta corta (unos 30 min y el mismo día); después, abrir en lo de hoy. Lo que la persona estaba haciendo a medias sí se guarda (F1).
+- **Cómo probarlo:** simular una vuelta tras más de 30 min o al día siguiente y comprobar que abre en hoy (en Turnos, `volverTarde` en `herramientas/prueba-cuadrante-mes.js`).
+- **Dónde mirar en cada app:** toda app que recuerde pantalla o posición entre visitas.
+
+## F12 · Turnos, 26 dic 2026: lo primero de la pantalla quedaba tapado por el título fijo
+- **Qué pasó:** en Turnos, al fijar el título se quitó el espacio de arriba de la parte clara, y el título, por encima y con su remate redondeado, tapaba el borde de lo primero.
+- **Por qué:** al cambiar lo fijo no se comprobó dónde empieza el contenido.
+- **Regla:** lo fijo deja aire debajo, y una prueba mide, arriba del todo, que lo primero empieza unos píxeles por debajo (como F8).
+- **Cómo probarlo:** en Chromium a 390 px, con la página arriba, medir el hueco entre el título y lo primero (en Turnos, `v065`: `hueco`, `huecoInicio`).
+- **Dónde mirar en cada app:** toda pantalla con título o cabecera fija.
+
+## F13 · Turnos, 26 dic 2026: se enseñaba el correo como si fuera el nombre
+- **Qué pasó:** en Turnos, al dar acceso a alguien sin nombre se guardaba como nombre lo de antes de la @, y no había forma de cambiarlo.
+- **Por qué:** se inventaba un dato que nadie había dado.
+- **Regla:** nunca inventar el nombre con el correo (bases v22, punto 1); si falta, decir «Sin nombre» y dejar ponérselo.
+- **Cómo probarlo:** dar acceso sin nombre y comprobar que sale «Sin nombre» y que se puede editar (en Turnos, `NOMBRE_MIEMBRO_OK`).
+- **Dónde mirar en cada app:** toda alta de personas por correo (personal, socios, trabajadores, miembros de la web).
