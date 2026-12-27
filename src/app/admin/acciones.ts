@@ -79,3 +79,16 @@ export async function accesoDueno(_p: EstadoFormulario, f: FormData): Promise<Es
   if (error) return { error: mensaje(error) };
   return { ok: true };
 }
+
+/** Enciende o apaga una app de un negocio (bases v30). Apagar no borra nada: al encenderla sigue todo como estaba. */
+export async function appNegocio(_p: EstadoFormulario, f: FormData): Promise<EstadoFormulario> {
+  const id = negocio(f);
+  if (!id) return { error: FALLO };
+  const { error } = await supabase().rpc("admin_app_negocio_autonomialab", {
+    p_negocio: id,
+    p_producto: texto(f, "producto"),
+    p_activo: texto(f, "activo") === "1",
+  });
+  if (error) return { error: mensaje(error) };
+  return { ok: true };
+}

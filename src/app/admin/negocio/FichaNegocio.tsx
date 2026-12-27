@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { FormularioAccion } from "@/components/FormularioAccion";
-import { panelPlataforma, producto } from "@/lib/productos";
+import { appsDelNegocio, panelPlataforma } from "@/lib/productos";
 import { useParametro } from "@/lib/sesion";
 import { supabase } from "@/lib/supabase/cliente";
 import { useDatos } from "@/lib/useDatos";
-import { accesoDueno, anadirPersona, quitarPersona } from "../acciones";
+import { accesoDueno, anadirPersona, appNegocio, quitarPersona } from "../acciones";
 import styles from "../admin.module.css";
 
 type Ficha = {
@@ -71,37 +71,58 @@ export function FichaNegocio() {
 
       <section aria-labelledby="t-productos">
         <h2 id="t-productos" className={styles.titulo}>
-          Productos
+          Apps de este negocio
         </h2>
-        {n.productos.length === 0 ? (
-          <p className={styles.vacio}>No tiene productos contratados.</p>
-        ) : (
-          <ul className={styles.lista}>
-            {n.productos.map((p) => {
-              const info = producto(p.producto);
-              return (
-                <li key={p.producto} className={styles.tarjeta}>
-                  <div className={styles.filaTitulo}>
-                    <h3>{info.nombre}</h3>
-                    <span className={`${styles.badge} ${p.activo ? styles.badgeVerde : styles.badgeGris}`}>
-                      {p.activo ? "Activo" : "Apagado"}
-                    </span>
-                  </div>
-                  {info.descripcion && <p className={styles.mensaje}>{info.descripcion}</p>}
+        <p className={`${styles.nota} ${styles.notaAntes}`}>
+          Enciende una app cuando el negocio la contrate. Su gente entra con la misma cuenta en todas las apps encendidas.
+          Apagar no borra nada: al volver a encenderla, todo sigue como estaba.
+        </p>
+        <ul className={styles.lista}>
+          {appsDelNegocio(n.productos, n.tipo).map((a) => {
+            const clave = a.producto.clave;
+            return (
+              <li key={clave} className={styles.tarjeta}>
+                <div className={styles.filaTitulo}>
+                  <h3>{a.producto.nombre}</h3>
+                  <span className={`${styles.badge} ${a.activa ? styles.badgeVerde : styles.badgeGris}`}>
+                    {a.activa ? "Encendida" : a.activa === false ? "Apagada" : "No contratada"}
+                  </span>
+                </div>
+                {a.principal && <p className={styles.mono}>App principal del negocio</p>}
+                {a.producto.descripcion && <p className={styles.mensaje}>{a.producto.descripcion}</p>}
+                {a.desde && (
                   <p className={styles.fecha}>
-                    Desde {fecha.format(new Date(p.desde))} · {n.cuentas_app}{" "}
-                    {n.cuentas_app === 1 ? "cuenta en la app" : "cuentas en la app"}
+                    Contratada desde {fecha.format(new Date(a.desde))}
+                    {a.principal && ` · ${n.cuentas_app} ${n.cuentas_app === 1 ? "cuenta" : "cuentas"} en el negocio`}
                   </p>
-                  {panelPlataforma(p.producto) && (
-                    <a className={styles.whatsapp} href={panelPlataforma(p.producto)} target="_blank" rel="noopener noreferrer">
-                      Abrir su panel de plataforma
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                )}
+                {a.principal && a.activa && (
+                  <p className={styles.fecha}>Si la apagas, su gente deja de entrar en ella.</p>
+                )}
+                {!a.registrada && <p className={styles.fecha}>App antigua: no se cambia desde aquí.</p>}
+                {a.registrada && (
+                  <FormularioAccion
+                    accion={appNegocio}
+                    boton={a.activa ? "Apagar" : "Encender"}
+                    enviando={a.activa ? "Apagando…" : "Encendiendo…"}
+                    variante={a.activa ? "peligro" : "secundario"}
+                    className={styles.formularioLinea}
+                    alTerminar={recargar}
+                  >
+                    <input type="hidden" name="negocio" value={n.id} />
+                    <input type="hidden" name="producto" value={clave} />
+                    <input type="hidden" name="activo" value={a.activa ? "0" : "1"} />
+                  </FormularioAccion>
+                )}
+                {a.activa && panelPlataforma(clave) && (
+                  <a className={styles.whatsapp} href={panelPlataforma(clave)} target="_blank" rel="noopener noreferrer">
+                    Abrir su panel de plataforma
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {datos.length > 0 && (

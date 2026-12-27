@@ -333,3 +333,7 @@
   font-weight: 600;
   color: var(--green);
 }
+
+.notaAntes {
+  margin-bottom: 0.75rem;
+}

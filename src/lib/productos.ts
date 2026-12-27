@@ -39,3 +39,42 @@ export const panelPlataforma = (clave: string) => {
   const url = producto(clave).url;
   return url ? `${url}/plataforma/` : "";
 };
+
+/** Una app tal como se ve en la ficha de un negocio de /admin (bases v30: apps que se suman). */
+export type AppDelNegocio = {
+  producto: Producto;
+  /** true = encendida; false = apagada (contratada antes); null = nunca contratada. */
+  activa: boolean | null;
+  desde: string | null;
+  principal: boolean;
+  /** Solo las apps del registro se pueden encender o apagar desde aquí. */
+  registrada: boolean;
+};
+
+/**
+ * Todas las apps del registro para la ficha de un negocio, más las que tenga en la base con otra clave (antiguas),
+ * con la app principal (comun.negocios.tipo) la primera y luego las encendidas.
+ */
+export function appsDelNegocio(
+  contratos: { producto: string; activo: boolean; desde: string }[],
+  tipo: string,
+): AppDelNegocio[] {
+  const deContrato = new Map(contratos.map((c) => [c.producto, c]));
+  const claves = [...PRODUCTOS.map((p) => p.clave), ...contratos.map((c) => c.producto)].filter(
+    (c, i, todas) => todas.indexOf(c) === i,
+  );
+  const orden = (a: AppDelNegocio) => (a.principal ? 0 : a.activa ? 1 : a.activa === false ? 2 : 3);
+  return claves
+    .map((clave) => {
+      const c = deContrato.get(clave);
+      return {
+        producto: producto(clave),
+        activa: c ? c.activo : null,
+        desde: c ? c.desde : null,
+        principal: clave === tipo,
+        registrada: PRODUCTOS.some((p) => p.clave === clave),
+      };
+    })
+    .filter((a) => a.registrada || a.activa !== null)
+    .sort((a, b) => orden(a) - orden(b));
+}
