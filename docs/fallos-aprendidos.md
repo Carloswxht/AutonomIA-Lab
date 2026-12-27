@@ -1,7 +1,6 @@
 # Fallos aprendidos · lista común de todas las apps de autonomIA Lab
 
-> **Lista única y oficial.** Solo la cambia la sesión de `autonomialab`, recogiendo lo que cada producto apunta en su `CLAUDE.md` («Fallos para las bases»). Las demás sesiones **solo la leen** (repositorio público, sin `add_repo`):
-> `https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/docs/fallos-aprendidos.md`
+> **Lista única y oficial.** Solo la cambia la sesión de `autonomialab`, recogiendo lo que cada producto apunta en su `CLAUDE.md` («Fallos para las bases»). Las demás sesiones **solo la leen**, del repositorio original con git, igual que las bases (bases v32; repositorio público): `git clone --depth 1 https://github.com/Carloswxht/AutonomIA-Lab.git` y, después, `git fetch`. No desde `raw.githubusercontent.com`, que a veces da una copia vieja.
 >
 > **Cómo se usa (bases v23):** al empezar la sesión y antes de publicar, cada producto lee las entradas nuevas, comprueba si su app tiene el mismo riesgo y, si lo tiene, se lo propone a Carlos («Fallo F1 también puede pasar aquí en …. ¿Lo arreglo?») y lo arregla con su «sí», con una prueba fija que lo repita (bases v22, punto 4). Apunta en su `CLAUDE.md` qué entradas ya revisó.
 
