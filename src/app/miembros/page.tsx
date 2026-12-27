@@ -92,7 +92,7 @@ export default function Miembros() {
             Tus aplicaciones · {negocio}
           </h2>
           {aplicaciones.length === 0 ? (
-            <p className={styles.nota}>Tu aplicación se está preparando. Te avisaremos cuando esté lista.</p>
+            <p className={styles.nota}>Tus aplicaciones se están preparando. Te avisaremos cuando estén listas.</p>
           ) : (
             <ul className={styles.lista}>
               {aplicaciones.map((p) => (
