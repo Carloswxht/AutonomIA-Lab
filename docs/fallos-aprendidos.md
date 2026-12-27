@@ -102,3 +102,10 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla (bases v28, puntos 1, 2 y 7):** guardar en el móvil quién es la cuenta y sus últimos datos, abrir con eso y distinguir «no hay red» de «no hay sesión».
 - **Cómo probarlo:** abrir la app con cada rol con Supabase bloqueado, con la sesión viva y con la sesión caducada, y comprobar que enseña lo guardado con su aviso y no pide la contraseña.
 - **Dónde mirar en cada app:** todas (app, panel del dueño y `/plataforma/`), sobre todo la pantalla de arranque.
+
+## F15 · Fichaje, 27 dic 2026: no se sabía de qué app era el panel de plataforma
+- **Qué pasó:** Carlos entró en `/plataforma/` de Fichaje y no sabía de qué app era: todos los paneles de plataforma llevan el mismo estilo de autonomIA Lab y «Fichaje» salía solo en letra pequeña.
+- **Por qué:** el estilo común hace que todos los `/plataforma/` se parezcan, y el nombre de la app no destacaba.
+- **Regla:** el nombre de la app, en grande y con su icono, arriba en todas las pantallas de su `/plataforma/`.
+- **Cómo probarlo:** en Chromium a 390 px, abrir cada pantalla de `/plataforma/` y comprobar que el nombre de la app se lee arriba y mide al menos 22 px.
+- **Dónde mirar en cada app:** los `/plataforma/` de todas las apps (MultiBar, Gymbro, SueloPro, Turnos y las que vengan).
