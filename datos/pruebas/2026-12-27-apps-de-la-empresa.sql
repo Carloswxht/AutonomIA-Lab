@@ -87,7 +87,7 @@ begin
 
   -- 6. Datos malos: app con nombre raro, «plataforma», sin decir encender/apagar, negocio inexistente o de plataforma.
   select n.id into v_plat_neg from comun.negocios n where n.tipo = 'plataforma' limit 1;
-  begin perform public.admin_app_negocio_autonomialab(v_a, 'x; drop', true); raise exception 'FALLO 6a';
+  begin perform public.admin_app_negocio_autonomialab(v_a, 'x; raro', true); raise exception 'FALLO 6a';
   exception when others then if sqlerrm <> 'Esa app no existe.' then raise; end if; end;
   begin perform public.admin_app_negocio_autonomialab(v_a, 'plataforma', true); raise exception 'FALLO 6b';
   exception when others then if sqlerrm <> 'Esa app no existe.' then raise; end if; end;
