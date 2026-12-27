@@ -3,7 +3,15 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { supabase } from "@/lib/supabase/cliente";
 
-export type Cliente = { negocio_id: number; nombre: string; tipo: string; rol: string; productos: string[] };
+export type Cliente = {
+  negocio_id: number;
+  nombre: string;
+  tipo: string;
+  rol: string;
+  productos: string[];
+  /** Slug de la empresa (27 dic), para abrir cada app con su imagen. Puede faltar si la base aún no lo da. */
+  slug?: string | null;
+};
 /** Quién es en la web, según la base (`yo_autonomialab`). null = no tiene acceso (p. ej. cuenta de un negocio). */
 export type Yo = {
   tipo: "plataforma" | "miembro";
