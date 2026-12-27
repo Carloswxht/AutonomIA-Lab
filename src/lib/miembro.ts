@@ -1,4 +1,4 @@
-import { producto, type Producto } from "./productos";
+import { producto, urlEmpresa, type Producto } from "./productos";
 import type { Yo } from "./sesion";
 
 /**
@@ -13,7 +13,9 @@ export function resumenMiembro(yo: Yo) {
   const aplicaciones: Producto[] = (yo.cliente?.productos ?? [])
     .map(producto)
     .filter((p) => p.url)
-    .sort((a, b) => Number(b.clave === principal) - Number(a.clave === principal));
+    .sort((a, b) => Number(b.clave === principal) - Number(a.clave === principal))
+    // «Abrir» lleva al enlace de su empresa: la app sale ya con su nombre, sus colores y su logo.
+    .map((p) => ({ ...p, url: urlEmpresa(p, yo.cliente?.slug) }));
   return {
     nombre: yo.nombre,
     email: yo.email,
