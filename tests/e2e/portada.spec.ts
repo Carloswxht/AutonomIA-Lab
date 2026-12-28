@@ -41,7 +41,12 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await page.screenshot({ path: "test-results/portada-390.png", fullPage: true });
 });
 
+// Sin Google (apagado o sin conexión), /entrar/ enseña directamente el formulario de siempre.
+const sinGoogle = (page: import("@playwright/test").Page) =>
+  page.route("**/auth/v1/settings", (r) => r.fulfill({ json: { external: { google: false } } }));
+
 test("Acceso miembros lleva a entrar, solicitar acceso y recuperar", async ({ page }) => {
+  await sinGoogle(page);
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "Acceso miembros" }).click();
   await expect(page).toHaveURL(/\/entrar\/$/);
@@ -62,6 +67,7 @@ test("las páginas legales existen con su título", async ({ page }) => {
 });
 
 test("Entrar con datos incorrectos (o sin conexión) muestra un error claro", async ({ page }) => {
+  await sinGoogle(page);
   await page.goto("/entrar/");
   await page.getByPlaceholder("Correo").fill("ejemplo@ejemplo.com");
   await page.getByPlaceholder("Contraseña").fill("ejemplo");
