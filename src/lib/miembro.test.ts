@@ -26,7 +26,7 @@ describe("resumenMiembro · Tus aplicaciones (bases v30)", () => {
   });
 
   it("no enseña una app que aún no está en el registro de productos", () => {
-    const r = resumenMiembro(cliente("turnos", ["fichaje", "turnos"]));
+    const r = resumenMiembro(cliente("turnos", ["rutas", "turnos"]));
     expect(r.aplicaciones.map((p) => p.clave)).toEqual(["turnos"]);
   });
 
@@ -51,5 +51,9 @@ describe("resumenMiembro · Tus aplicaciones (bases v30)", () => {
     expect(resumenMiembro(cliente("turnos", ["turnos"], "a&b=c")).aplicaciones[0].url).toBe(
       "https://turnos.autonomialab.es",
     );
+  });
+  it("Fichaje, ya registrado, sale y abre con el enlace de su empresa", () => {
+    const r = resumenMiembro(cliente("fichaje", ["fichaje"], "prueba"));
+    expect(r.aplicaciones.map((p) => [p.nombre, p.url])).toEqual([["Fichaje", "https://fichaje.autonomialab.es/?e=prueba"]]);
   });
 });

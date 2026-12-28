@@ -43,6 +43,13 @@ export const PRODUCTOS: Producto[] = [
     url: "https://turnos.autonomialab.es",
     enlace: (slug) => `https://turnos.autonomialab.es/?e=${slug}`,
   },
+  {
+    clave: "fichaje",
+    nombre: "Fichaje",
+    descripcion: "Entradas y salidas de tu equipo desde el móvil, también sin internet, y el registro de jornada en PDF y hoja de cálculo.",
+    url: "https://fichaje.autonomialab.es",
+    enlace: (slug) => `https://fichaje.autonomialab.es/?e=${slug}`,
+  },
 ];
 
 export const producto = (clave: string): Producto =>
