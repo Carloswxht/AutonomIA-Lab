@@ -36,7 +36,7 @@ cambia **su** web y **sus** funciones en **su** sesión, sin tocar `comun`.
 3. **Altas de cuentas**: se siguen haciendo en `comun.usuarios` como hoy (la cuenta de Supabase nace sola). Para que la
    persona cree su contraseña, en lugar del enlace de bienvenida propio se le manda el correo de Supabase
    (`resetPasswordForEmail`; máximo uno por minuto y persona).
-4. **Plataforma** (`/plataforma/`): entrar con Supabase con la cuenta `carloswxht+plataforma@gmail.com`; el rol se
+4. **Plataforma** (`/plataforma/`): entrar con Supabase con la cuenta de plataforma de Carlos (`carloswxht@gmail.com` desde el 28 dic; antes `carloswxht+plataforma@gmail.com`); el rol se
    comprueba con `privado.es_plataforma()` (ya existe, común).
 5. Probar con dos negocios (en local y en Supabase) que nadie ve lo de otro, y que el historial sigue igual
    (contar filas antes y después). Capturas a 390 px.
