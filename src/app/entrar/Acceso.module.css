@@ -1,0 +1,40 @@
+.cargando {
+  margin-top: 30px;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+/* Botón de Google: blanco con la «G» de colores, como pide Google. */
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 26px;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f1f1f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.google:disabled {
+  opacity: 0.7;
+}
+
+.otro {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
