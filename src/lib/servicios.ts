@@ -106,6 +106,13 @@ export const PRODUCTOS_EN_MARCHA: ProductoServicio[] = [
     resumen: "Pregunta en voz alta quién está en cada sitio y qué huecos hay: Turnos te lo dice y te lo lee.",
     url: "https://turnos.autonomialab.es",
   },
+  {
+    // Registrado el 28 dic. Sin precio publicado y sin decir que «cumple la ley»: ficha de su CLAUDE.md («Para llevar a las bases»).
+    nombre: "Fichaje",
+    para: "Empresas con personal",
+    resumen: "Tu equipo ficha la entrada y la salida desde el móvil, también sin internet. Tú ves quién está trabajando, revisas las correcciones y sacas el registro de jornada en PDF y en hoja de cálculo.",
+    url: "https://fichaje.autonomialab.es",
+  },
 ];
 
 /** Lo que ofrecemos a cualquier cliente, debajo de las apps (Carlos, 26 oct). */
@@ -119,7 +126,6 @@ export const GARANTIA = [
 export const PRODUCTOS_EN_CAMINO: ProductoServicio[] = [
   { nombre: "Reservas y citas", para: "Peluquerías, clínicas, talleres", resumen: "Citas online con recordatorios para que nadie falte." },
   { nombre: "Panel de datos", para: "Dueños de negocio", resumen: "Ventas, horas punta y clientes que vuelven, en una pantalla." },
-  { nombre: "Control de horario", para: "Empresas con personal", resumen: "Registro de la jornada de tu equipo desde el móvil." },
   { nombre: "Bitácora de seguridad", para: "Empresas de seguridad", resumen: "Rondas, incidencias y relevos de los vigilantes." },
   { nombre: "Gestión de pisos", para: "Propietarios de varios pisos", resumen: "Avisos de inquilinos, mantenimientos con fotos y supervisión del dueño." },
 ];
