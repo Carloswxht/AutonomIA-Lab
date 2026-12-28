@@ -25,7 +25,7 @@ Lista decidida por Carlos (21 oct). Precios **sin definir**: no ponerlos en la w
 - **Reservas y citas online** (por hacer): peluquerías, clínicas, talleres, restaurantes; con recordatorios.
 - **Panel de datos** para el dueño (por hacer): ventas, horas punta, clientes que vuelven.
 - **Fichaje** (antes «Control de horario»): Tu equipo ficha la entrada y la salida desde el móvil, también sin internet. Tú ves quién está trabajando, revisas las correcciones y sacas el registro de jornada en PDF y en hoja de cálculo. (en marcha, registrado el 28 dic, `fichaje.autonomialab.es`;
-  repositorio `Fichaje`; empresa de prueba «Prueba»; precio sin definir). No decir que «cumple la ley» sin verificar la
+  repositorio `Fichaje`; precio sin definir). No decir que «cumple la ley» sin verificar la
   normativa del registro de jornada en fuente oficial.
 - **Bitácora para empresas de seguridad** (por hacer; Carlos, 21 oct): el parte de servicio de los vigilantes desde el
   móvil (rondas, incidencias, relevos). Antes de venderlo: comprobar en fuente oficial qué exige la normativa de
