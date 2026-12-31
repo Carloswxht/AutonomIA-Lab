@@ -48,6 +48,12 @@ export default function Portada() {
             <p className={styles.lema}>
               Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.
             </p>
+            <div className={styles.botones}>
+              <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                <IconoWhatsApp />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
             <ul className={styles.ventajas}>
               {VENTAJAS.map((v) => (
                 <li key={v.titulo}>
@@ -61,10 +67,6 @@ export default function Portada() {
               ))}
             </ul>
             <div className={styles.botones}>
-              <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                <IconoWhatsApp />
-                Escríbenos por WhatsApp
-              </a>
               <a className={styles.verApps} href="#apps">
                 Ver ejemplos
               </a>
