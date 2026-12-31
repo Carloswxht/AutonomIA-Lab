@@ -1,0 +1,330 @@
+/* Página de Autónomos (31 dic): mismo estilo que la portada, móvil primero. */
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.arriba {
+  padding-top: calc(22px + env(safe-area-inset-top));
+  text-align: center;
+}
+
+.hero {
+  position: relative;
+  padding: 40px 0 48px;
+  text-align: center;
+}
+
+.heroDentro {
+  position: relative;
+}
+
+.etiqueta {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+}
+
+.hero h1 {
+  max-width: 440px;
+  margin: 0 auto;
+  font-size: 2.05rem;
+  letter-spacing: -0.02em;
+}
+
+.lema {
+  max-width: 400px;
+  margin: 14px auto 0;
+  font-family: var(--font-titulo);
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--blue-bright);
+}
+
+.centro {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(59, 130, 246, 0.32);
+  transition: transform 0.12s ease;
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.icono {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* ---------- Secciones ---------- */
+.bloque {
+  padding: 40px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.bloque h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+
+.lista {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.lista li + li {
+  margin-top: 14px;
+}
+
+.lista svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aspas li {
+  color: var(--text-dim);
+}
+
+.aspas svg {
+  stroke: #e0787a;
+}
+
+.checks svg {
+  stroke: var(--blue-bright);
+}
+
+.destacada {
+  margin: 26px 0 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  background: var(--blue-soft);
+  font-family: var(--font-titulo);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* Pasos numerados en mono, como el resto de la web. */
+.pasos {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pasos li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.pasos li + li {
+  margin-top: 16px;
+}
+
+.numero {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-bright);
+}
+
+/* Tarjetas de precios y de ejemplos. */
+.tarjetas {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.tarjeta h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.tarjeta p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.tarjeta .precio {
+  margin-top: 8px;
+  font-family: var(--font-titulo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue-bright);
+}
+
+.pequena {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--blue-line);
+  border-radius: 10px;
+  background: var(--blue-soft);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--blue-bright);
+}
+
+.demo:hover,
+.demo:active {
+  border-color: var(--blue);
+}
+
+/* Preguntas desplegables. */
+.preguntas {
+  margin-top: 20px;
+}
+
+.pregunta {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.pregunta + .pregunta {
+  margin-top: 10px;
+}
+
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--blue-bright);
+}
+
+.pregunta[open] summary::after {
+  content: "−";
+}
+
+.pregunta p {
+  margin: 0;
+  padding: 0 18px 16px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* Cierre a todo lo ancho, con el fondo de la marca (más bajo: el bloque es corto). */
+.cierre {
+  padding: 52px 0 64px;
+  border-top: 1px solid var(--blue-line);
+  text-align: center;
+}
+
+.cierre h2 {
+  max-width: 400px;
+  margin: 0 auto;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+
+/* Botón fijo de WhatsApp, solo en esta página. */
+.flotante {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease;
+}
+
+.flotante:active {
+  transform: scale(0.94);
+}
+
+.iconoFlotante {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+/* Móviles muy estrechos: el botón puede partirse en dos líneas. */
+@media (max-width: 350px) {
+  .boton {
+    white-space: normal;
+  }
+}

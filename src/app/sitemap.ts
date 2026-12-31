@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 // Solo las páginas públicas; las de cuenta, miembros y administración no van (y llevan noindex).
 // Aviso legal, privacidad y cookies se añaden cuando tengan su texto (hoy llevan noindex).
-const PAGINAS = ["/", "/servicios/"];
+const PAGINAS = ["/", "/autonomos/", "/servicios/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGINAS.map((ruta) => ({
