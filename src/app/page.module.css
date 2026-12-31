@@ -55,6 +55,43 @@
   color: var(--text-dim);
 }
 
+/* Ventajas con su marca de visto (31 dic). */
+.ventajas {
+  max-width: 420px;
+  margin: 26px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.ventajas li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.ventajas li + li {
+  margin-top: 14px;
+}
+
+.ventajas strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ventajas svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  fill: none;
+  stroke: var(--blue-bright);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .botones {
   display: flex;
   flex-direction: column;

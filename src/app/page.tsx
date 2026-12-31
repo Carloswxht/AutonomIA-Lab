@@ -15,6 +15,23 @@ function IconoWhatsApp() {
 
 const WHATSAPP = enlaceWhatsApp("Hola, me gustaría hablar con un asesor de autonomIA Lab.");
 
+// Cabecera decidida por Carlos el 31 dic. La quinta ventaja será «Ayuda a cualquier hora» (asistente las 24 horas)
+// cuando el asistente de IA funcione y avise de que es una IA; mientras tanto, ayuda por WhatsApp.
+const VENTAJAS = [
+  {
+    titulo: "Sabes en qué punto está todo.",
+    texto:
+      "Cada cliente, cada trabajo y cada empleado, al día y en línea. Y los informes que necesitas, desde tu móvil, estés donde estés.",
+  },
+  {
+    titulo: "Fácil desde el primer día.",
+    texto: "No necesitas conocimientos técnicos: son herramientas potentísimas y muy sencillas de usar.",
+  },
+  { titulo: "Precio claro y sin permanencia.", texto: "Sabes lo que pagas cada mes y te vas cuando quieras." },
+  { titulo: "Tus datos son tuyos.", texto: "Si un día te vas, te los llevas." },
+  { titulo: "Ayuda rápida por WhatsApp.", texto: "Escríbenos y te ayudamos a resolver tus dudas." },
+];
+
 // Portada (Carlos, 26 oct): primero qué hacemos y las apps para probar; el acceso de miembros pasa al pie.
 export default function Portada() {
   return (
@@ -28,19 +45,29 @@ export default function Portada() {
         <section className={styles.hero}>
           <div className={styles.halo} aria-hidden="true" />
           <div className={`${styles.wrap} ${styles.heroDentro}`}>
-            <h1>Tu negocio, con su propia app.</h1>
-            <p className={styles.lema}>Montada en una semana y con alguien que te responde.</p>
-            <p className={styles.texto}>
-              En autonomIA Lab creamos aplicaciones sencillas para bares, entrenadores y negocios de Sevilla. Te la
-              montamos, te la explicamos y la mantenemos.
+            <h1>Trabaja como una gran empresa, sin pagar como una.</h1>
+            <p className={styles.lema}>
+              Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.
             </p>
+            <ul className={styles.ventajas}>
+              {VENTAJAS.map((v) => (
+                <li key={v.titulo}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                  <span>
+                    <strong>{v.titulo}</strong> {v.texto}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <div className={styles.botones}>
               <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                 <IconoWhatsApp />
                 Escríbenos por WhatsApp
               </a>
               <a className={styles.verApps} href="#apps">
-                Ver las apps
+                Ver ejemplos
               </a>
             </div>
           </div>

@@ -119,7 +119,6 @@ export const PRODUCTOS_EN_MARCHA: ProductoServicio[] = [
 export const GARANTIA = [
   "Sin permanencia: te vas cuando quieras",
   "Si algo falla, lo arreglamos en 24 horas",
-  "Hablas con una persona, por WhatsApp",
 ];
 
 // Ya no se enseña en la web (Carlos, 26 oct: fuera «Próximamente»); se queda como lista de lo que viene.

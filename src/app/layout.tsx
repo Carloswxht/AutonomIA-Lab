@@ -6,7 +6,7 @@ import "./globals.css";
 
 const TITULO = "autonomIA Lab | Compite como los grandes";
 const DESCRIPCION =
-  "Tu negocio, con su propia app. Aplicaciones sencillas para bares, entrenadores y negocios de Sevilla: te la montamos en una semana, te la explicamos y la mantenemos. Sin permanencia.";
+  "Trabaja como una gran empresa, sin pagar como una. Herramientas potentes y sencillas para autónomos y pymes de toda España: precio claro, sin permanencia y tus datos son tuyos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://autonomialab.es"),
@@ -21,7 +21,14 @@ export const metadata: Metadata = {
     url: "/",
     title: TITULO,
     description: DESCRIPCION,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "autonomIA Lab | Compite como los grandes. Tu negocio, con su propia app." }],
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "autonomIA Lab | Compite como los grandes. Trabaja como una gran empresa, sin pagar como una.",
+      },
+    ],
   },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: ["/og.jpg"] },
 };
