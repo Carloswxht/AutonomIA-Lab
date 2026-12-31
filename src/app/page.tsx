@@ -1,6 +1,5 @@
 import { MarcaConLema } from "@/components/Marca";
 import { enlaceWhatsApp } from "@/lib/contacto";
-import { PERFILES } from "@/lib/servicios";
 import { ReenviarEnlace } from "./ReenviarEnlace";
 import styles from "./page.module.css";
 
@@ -28,6 +27,12 @@ const VENTAJAS = [
   { titulo: "Precio claro y sin permanencia.", texto: "Sabes lo que pagas cada mes y te vas cuando quieras." },
   { titulo: "Tus datos son tuyos.", texto: "Si un día te vas, te los llevas." },
   { titulo: "Ayuda rápida por WhatsApp.", texto: "Escríbenos y te ayudamos a resolver tus dudas." },
+];
+
+// «¿Cuál es tu caso?» (Carlos, 31 dic): cada tarjeta lleva a /servicios/ con su perfil.
+const CASOS = [
+  { clave: "autonomos", titulo: "Autónomos", pregunta: "¿Trabajas por tu cuenta?" },
+  { clave: "pymes", titulo: "Pymes", pregunta: "¿Tienes varios empleados?" },
 ];
 
 // Portada (Carlos, 26 oct): primero qué hacemos y las apps para probar; el acceso de miembros pasa al pie.
@@ -70,17 +75,15 @@ export default function Portada() {
 
         <div className={styles.wrap}>
           <section className={styles.servicios} aria-labelledby="t-servicios">
-            <h2 id="t-servicios">Nuestros servicios</h2>
+            <h2 id="t-servicios">¿Cuál es tu caso?</h2>
             <ul className={styles.perfiles}>
-              {PERFILES.filter((p) => p.clave !== "empresas").map((p) => (
-                <li key={p.clave}>
-                  <a href={`/servicios/?para=${p.clave}`} className={styles.perfil}>
-                    <span className={styles.perfilTexto}>
-                      <strong>{p.boton}</strong>
-                      <span>{p.detalle}</span>
-                    </span>
-                    <span className={styles.flecha} aria-hidden="true">
-                      →
+              {CASOS.map((c) => (
+                <li key={c.clave}>
+                  <a href={`/servicios/?para=${c.clave}`} className={styles.perfil}>
+                    <strong>{c.titulo}</strong>
+                    <span className={styles.pregunta}>{c.pregunta}</span>
+                    <span className={styles.verPrecios}>
+                      Ver precios y herramientas <span aria-hidden="true">→</span>
                     </span>
                   </a>
                 </li>

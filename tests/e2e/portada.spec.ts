@@ -70,7 +70,10 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     "Inteligencia artificial y aplicaciones a medida",
   ])
     await expect(page.getByText(fuera)).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Nuestros servicios" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Cuál es tu caso?" })).toBeVisible();
+  await expect(page.getByText("Ver precios y herramientas")).toHaveCount(2);
+  await expect(page.getByText("¿Trabajas por tu cuenta?")).toBeVisible();
+  await expect(page.getByText("¿Tienes varios empleados?")).toBeVisible();
   for (const [nombre, clave] of [
     ["Autónomos", "autonomos"],
     ["Pymes", "pymes"],

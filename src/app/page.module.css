@@ -100,7 +100,6 @@
   margin-top: 30px;
 }
 
-
 /* ---------- Nuestros servicios (lleva a /servicios/ por perfil) ---------- */
 .servicios {
   margin-top: 0;
@@ -113,7 +112,6 @@
   letter-spacing: -0.01em;
 }
 
-
 .perfiles {
   margin: 20px 0 0;
   list-style: none;
@@ -124,14 +122,10 @@
   margin-top: 10px;
 }
 
-/* Azul suave: se ve que se puede tocar sin quitar protagonismo a «Escríbenos por WhatsApp». */
+/* «¿Cuál es tu caso?»: tarjeta entera tocable; título, pregunta y enlace azul (31 dic). */
 .perfil {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 64px;
-  padding: 12px 18px;
+  display: block;
+  padding: 18px 20px;
   border: 1px solid var(--blue-line);
   border-radius: 14px;
   background: var(--blue-soft);
@@ -149,29 +143,37 @@
   transform: scale(0.98);
 }
 
-.perfilTexto strong {
+.perfil strong {
   display: block;
   font-family: var(--font-titulo);
-  font-size: 1.08rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pregunta {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+.verPrecios {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--blue-bright);
 }
 
-.perfilTexto span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.88rem;
-  color: var(--text-dim);
-}
-
-.flecha {
-  flex: 0 0 auto;
-  font-size: 1.3rem;
-  color: var(--blue-bright);
+.verPrecios span {
   transition: transform 0.15s ease;
 }
 
-.perfil:active .flecha {
+.perfil:hover .verPrecios span,
+.perfil:active .verPrecios span {
   transform: translateX(3px);
 }
 
