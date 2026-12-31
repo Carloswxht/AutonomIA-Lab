@@ -20,8 +20,7 @@ const WHATSAPP = enlaceWhatsApp("Hola, me gustaría hablar con un asesor de auto
 const VENTAJAS = [
   {
     titulo: "Sabes en qué punto está todo.",
-    texto:
-      "Cada cliente, cada trabajo y cada empleado, al día y en línea. Y los informes que necesitas, desde tu móvil, estés donde estés.",
+    texto: "Clientes, trabajos, empleados.",
   },
   {
     titulo: "Fácil desde el primer día.",
