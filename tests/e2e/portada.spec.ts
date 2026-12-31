@@ -80,6 +80,8 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     .getByRole("link", { name: /^Autónomos / })
     .evaluate((e) => [getComputedStyle(e).borderTopWidth, getComputedStyle(e).backgroundColor]);
   expect(caja).toEqual(["0px", "rgba(0, 0, 0, 0)"]);
+  // Cierre alineado a la izquierda (31 dic).
+  await expect(page.locator("#t-cierre")).toHaveCSS("text-align", "left");
   await expect(
     page.getByText("Deja de apagar fuegos. Tu día organizado y bajo control, para que todo marche."),
   ).toBeVisible();
@@ -262,4 +264,29 @@ test("servicios cambia según el perfil, lo recuerda y se puede volver a la vers
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu equipo, tus clientes y tus datos, en orden.");
   await page.goto("/servicios/?para=otra");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("en tu negocio");
+});
+
+// 31 dic: en el móvil el efecto de «¿Cuál es tu caso?» no se queda pegado tras tocar (el :hover solo en ordenador).
+test.describe("en pantalla táctil", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("tras tocar una fila, la frase vuelve a blanco y la flecha a su sitio", async ({ page }) => {
+    await page.goto("/");
+    const fila = page.getByRole("link", { name: /^Pymes / });
+    await fila.evaluate((e) => e.addEventListener("click", (ev) => ev.preventDefault()));
+    const antes = await fila
+      .locator("span")
+      .nth(1)
+      .evaluate((e) => getComputedStyle(e).color);
+    await fila.tap();
+    await page.waitForTimeout(300);
+    expect(
+      await fila
+        .locator("span")
+        .nth(1)
+        .evaluate((e) => getComputedStyle(e).color),
+    ).toBe(antes);
+    expect(await fila.locator("span[aria-hidden]").evaluate((e) => getComputedStyle(e).transform)).toMatch(
+      /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/,
+    );
+  });
 });

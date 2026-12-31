@@ -167,16 +167,26 @@
   transition: transform 0.15s ease;
 }
 
-.perfil:hover .frase,
-.perfil:active .frase,
-.perfil:focus-visible .frase {
+/* Efecto al tocar: en el móvil solo mientras se pulsa (:active); el :hover solo en ordenador, porque en pantallas
+   táctiles se queda pegado tras tocar (31 dic). */
+.perfil:active .frase {
   color: var(--blue-bright);
 }
 
-.perfil:hover .verPrecios span,
-.perfil:active .verPrecios span,
-.perfil:focus-visible .verPrecios span {
+.perfil:active .verPrecios span {
   transform: translateX(5px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .perfil:hover .frase,
+  .perfil:focus-visible .frase {
+    color: var(--blue-bright);
+  }
+
+  .perfil:hover .verPrecios span,
+  .perfil:focus-visible .verPrecios span {
+    transform: translateX(5px);
+  }
 }
 
 .asesor {
@@ -207,14 +217,19 @@
 .cierre {
   padding: 52px 0 64px;
   border-top: 1px solid var(--border-soft);
-  text-align: center;
+  text-align: left;
 }
 
+/* Alineado a la izquierda, como el resto de la portada (31 dic). */
 .cierre h2 {
   max-width: 400px;
-  margin: 0 auto;
+  margin: 0;
   font-size: 1.55rem;
   letter-spacing: -0.01em;
+}
+
+.cierre .botones {
+  align-items: flex-start;
 }
 
 .cierre .asesor {
