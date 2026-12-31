@@ -87,7 +87,7 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     /^https:\/\/wa\.me\/34605288673\?text=/,
   );
   await expect(page.getByRole("link", { name: /^Autónomos / })).toHaveAttribute("href", "/autonomos/");
-  await expect(page.getByRole("link", { name: /^Pymes / })).toHaveAttribute("href", "/servicios/?para=pymes");
+  await expect(page.getByRole("link", { name: /^Pymes / })).toHaveAttribute("href", "/pymes/");
   await expect(page.getByRole("link", { name: /^Empresas / })).toHaveCount(0); // 31 dic: solo Autónomos y Pymes
   const pie = page.getByRole("contentinfo");
   await expect(pie.getByRole("link", { name: "Aviso legal" })).toHaveAttribute("href", "/aviso-legal/");

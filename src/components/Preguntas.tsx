@@ -1,4 +1,4 @@
-import styles from "./autonomos.module.css";
+import styles from "./caso.module.css";
 
 const PREGUNTAS = [
   { p: "¿Y si no sé usarla?", r: "Te la dejamos montada y te enseñamos." },
