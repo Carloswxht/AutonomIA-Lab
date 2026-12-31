@@ -34,7 +34,7 @@ const CASOS = [
   },
   {
     clave: "pymes",
-    href: "/servicios/?para=pymes",
+    href: "/pymes/",
     titulo: "Pymes",
     pregunta: "¿Tienes varios empleados?",
     texto: "Tu equipo coordinado: sabes quién hace qué y qué está hecho.",
