@@ -72,8 +72,14 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     await expect(page.getByText(fuera)).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "¿Cuál es tu caso?" })).toBeVisible();
   await expect(page.getByText("Ver precios y herramientas")).toHaveCount(2);
-  await expect(page.getByText("¿Trabajas por tu cuenta?")).toBeVisible();
-  await expect(page.getByText("¿Tienes varios empleados?")).toBeVisible();
+  await expect(page.getByText("«Lo hago todo yo.»")).toBeVisible();
+  await expect(page.getByText("«Tengo gente trabajando conmigo.»")).toBeVisible();
+  // 31 dic: diseño editorial, sin cajas ni iconos.
+  await expect(page.locator("#t-servicios ~ ul svg")).toHaveCount(0);
+  const caja = await page
+    .getByRole("link", { name: /^Autónomos / })
+    .evaluate((e) => [getComputedStyle(e).borderTopWidth, getComputedStyle(e).backgroundColor]);
+  expect(caja).toEqual(["0px", "rgba(0, 0, 0, 0)"]);
   await expect(
     page.getByText("Deja de apagar fuegos. Tu día organizado y bajo control, para que todo marche."),
   ).toBeVisible();
