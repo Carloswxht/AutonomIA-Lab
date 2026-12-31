@@ -1,4 +1,3 @@
-import { Apps, Garantia } from "@/components/Apps";
 import { MarcaConLema } from "@/components/Marca";
 import { enlaceWhatsApp } from "@/lib/contacto";
 import { PERFILES } from "@/lib/servicios";
@@ -66,21 +65,12 @@ export default function Portada() {
                 </li>
               ))}
             </ul>
-            <div className={styles.botones}>
-              <a className={styles.verApps} href="#apps">
-                Ver ejemplos
-              </a>
-            </div>
           </div>
         </section>
 
         <div className={styles.wrap}>
-          <Apps />
-          <Garantia />
-
           <section className={styles.servicios} aria-labelledby="t-servicios">
             <h2 id="t-servicios">Nuestros servicios</h2>
-            <p className={styles.nota}>Inteligencia artificial y aplicaciones a medida</p>
             <ul className={styles.perfiles}>
               {PERFILES.map((p) => (
                 <li key={p.clave}>

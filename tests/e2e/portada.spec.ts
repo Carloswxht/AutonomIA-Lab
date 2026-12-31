@@ -7,6 +7,35 @@ const sinScrollLateral = async (page: import("@playwright/test").Page) => {
   expect(extra).toBeLessThanOrEqual(0);
 };
 
+test("las apps para probar y la garantía están en servicios", async ({ page }) => {
+  await page.goto("/servicios/");
+  await expect(page.getByRole("heading", { name: "Pruébalas ahora" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute(
+    "href",
+    "https://carta.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Gymbro" })).toHaveAttribute(
+    "href",
+    "https://gymbro.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de SueloPro" })).toHaveAttribute(
+    "href",
+    "https://suelos.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Turnos" })).toHaveAttribute(
+    "href",
+    "https://turnos.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Fichaje" })).toHaveAttribute(
+    "href",
+    "https://fichaje.autonomialab.es",
+  );
+  await expect(page.getByText("Desde 59 €/mes · Sin permanencia · 15 días de prueba")).toBeVisible();
+  await expect(page.getByText("Pruébala", { exact: true })).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "Sin letra pequeña" })).toBeVisible();
+  await expect(page.getByText("Si algo falla, lo arreglamos en 24 horas")).toBeVisible();
+});
+
 test("la portada muestra qué hacemos, las apps, la garantía y el pie", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByLabel("autonomIA Lab").first()).toBeVisible();
@@ -33,33 +62,15 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     "href",
     /^https:\/\/wa\.me\/34605288673\?text=/,
   );
-  await page.getByRole("link", { name: "Ver ejemplos" }).click();
-  await expect(page).toHaveURL(/#apps$/);
-  await expect(page.getByRole("heading", { name: "Pruébalas ahora" })).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute(
-    "href",
-    "https://carta.autonomialab.es",
-  );
-  await expect(page.getByRole("link", { name: "Ver la demo de Gymbro" })).toHaveAttribute(
-    "href",
-    "https://gymbro.autonomialab.es",
-  );
-  await expect(page.getByRole("link", { name: "Ver la demo de SueloPro" })).toHaveAttribute(
-    "href",
-    "https://suelos.autonomialab.es",
-  );
-  await expect(page.getByRole("link", { name: "Ver la demo de Turnos" })).toHaveAttribute(
-    "href",
-    "https://turnos.autonomialab.es",
-  );
-  await expect(page.getByRole("link", { name: "Ver la demo de Fichaje" })).toHaveAttribute(
-    "href",
-    "https://fichaje.autonomialab.es",
-  );
-  await expect(page.getByText("Desde 59 €/mes · Sin permanencia · 15 días de prueba")).toBeVisible();
-  await expect(page.getByText("Pruébala", { exact: true })).toHaveCount(5);
-  await expect(page.getByRole("heading", { name: "Sin letra pequeña" })).toBeVisible();
-  await expect(page.getByText("Si algo falla, lo arreglamos en 24 horas")).toBeVisible();
+  // 31 dic (Carlos): fuera de la portada «Ver ejemplos», las apps, «Sin letra pequeña» y la frase de servicios.
+  for (const fuera of [
+    "Ver ejemplos",
+    "Pruébalas ahora",
+    "Sin letra pequeña",
+    "Inteligencia artificial y aplicaciones a medida",
+  ])
+    await expect(page.getByText(fuera)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Nuestros servicios" })).toBeVisible();
   for (const [nombre, clave] of [
     ["Autónomos", "autonomos"],
     ["Pymes", "pymes"],
