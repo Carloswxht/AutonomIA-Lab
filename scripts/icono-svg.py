@@ -1,24 +1,32 @@
-"""Icono de autonomIA Lab (Carlos, 31 dic): «[A▮]» en JetBrains Mono negrita, convertido a formas.
+"""Icono de autonomIA Lab (Carlos, 31 dic): «[a▮]» con la «a» redonda de la marca, convertido a formas.
 
-Uso: python3 -I scripts/icono-svg.py RUTA/jetbrains-mono-latin-700-normal.woff2
-(la fuente sale del paquete de npm @fontsource/jetbrains-mono, licencia OFL en
-src/fuentes/licencias/OFL-jetbrains-mono.txt; no se guarda en el repositorio: solo sus formas, dentro de los SVG). Escribe en public/iconos/ los SVG de los que sale todo lo demás
+Uso: python3 -I scripts/icono-svg.py
+Usa la letra de la marca, src/fuentes/autonomia-mono-600-a-redonda.woff2 (IBM Plex Mono 600 con la «a» redonda;
+JetBrains Mono no la tiene). Solo sus formas van dentro de los SVG. Escribe en public/iconos/ los SVG de los que sale todo lo demás
 (scripts/iconos.mjs hace los PNG y el ICO).
 """
 
 import sys
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 FONDO, BRILLO, GRIS, BLANCO, CURSOR = "#0d1526", "#3b82f6", "#4b5a78", "#f5f5f5", "#3b82f6"
 LADO = 512
-SALIDA = Path(__file__).resolve().parent.parent / "public" / "iconos"
+RAIZ = Path(__file__).resolve().parent.parent
+SALIDA = RAIZ / "public" / "iconos"
 
-fuente = TTFont(sys.argv[1])
-assert fuente["OS/2"].usWeightClass == 700, "hace falta la negrita (700)"
+fuente = TTFont(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "src" / "fuentes" / "autonomia-mono-600-a-redonda.woff2")
 glifos, mapa = fuente.getGlyphSet(), fuente.getBestCmap()
+ALTURA_X = fuente["OS/2"].sxHeight
+
+
+def limites(letra):
+    pen = BoundsPen(glifos)
+    glifos[mapa[ord(letra)]].draw(pen)
+    return pen.bounds  # (x min, y min, x max, y max)
 
 
 def forma(letra):
@@ -27,15 +35,15 @@ def forma(letra):
     return pen.getCommands()
 
 
-# Medidas en unidades de la fuente (1000 por em; altura de mayúscula 730). Borde de tinta de cada letra:
-TINTA = {"[": (185, 465), "A": (35, 565), "]": (135, 415)}
-CURSOR_ANCHO, HUECO, HUECO_A = 240, 50, 60
+# Medidas en unidades de la fuente (1000 por em). El cursor, quieto, tan alto como la «a» (altura x).
+TINTA = {c: (limites(c)[0], limites(c)[2]) for c in "[a]"}
+CURSOR_ANCHO, HUECO, HUECO_A = 230, 95, 60
 
 
 def contenido(con_corchetes):
     """Piezas (tipo, x en unidades, dato) de izquierda a derecha y el ancho total en unidades."""
     piezas, x = [], 0
-    orden = ["[", "A", "cursor", "]"] if con_corchetes else ["A", "cursor"]
+    orden = ["[", "a", "cursor", "]"] if con_corchetes else ["a", "cursor"]
     for i, p in enumerate(orden):
         if i:
             x += HUECO_A if orden[i - 1] == "[" else HUECO
@@ -53,17 +61,19 @@ def svg(con_corchetes, ancho_contenido, redondo):
     piezas, total = contenido(con_corchetes)
     escala = ancho_contenido * LADO / total
     x0 = (LADO - total * escala) / 2
-    base = LADO / 2 + 365 * escala  # la mitad de la mayúscula (730 / 2) en el centro del icono
+    # Centro vertical: de arriba a abajo de lo que se ve (con corchetes, los corchetes; sin ellos, la «a»).
+    abajo, arriba = (limites("[")[1], limites("[")[3]) if con_corchetes else (limites("a")[1], limites("a")[3])
+    base = LADO / 2 + (abajo + arriba) / 2 * escala
     radio = round(LADO * 0.22, 1) if redondo else 0
     partes = []
     for tipo, x, letra in piezas:
         if tipo == "cursor":
             partes.append(
-                f'<rect x="{x0 + x * escala:.2f}" y="{base - 730 * escala:.2f}" '
-                f'width="{CURSOR_ANCHO * escala:.2f}" height="{730 * escala:.2f}" fill="{CURSOR}"/>'
+                f'<rect x="{x0 + x * escala:.2f}" y="{base - ALTURA_X * escala:.2f}" '
+                f'width="{CURSOR_ANCHO * escala:.2f}" height="{ALTURA_X * escala:.2f}" fill="{CURSOR}"/>'
             )
         else:
-            color = BLANCO if letra == "A" else GRIS
+            color = BLANCO if letra == "a" else GRIS
             partes.append(
                 f'<path fill="{color}" transform="translate({x0 + x * escala:.2f} {base:.2f}) '
                 f'scale({escala:.5f} {-escala:.5f})" d="{forma(letra)}"/>'
