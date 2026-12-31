@@ -72,7 +72,7 @@ export default function Portada() {
           <section className={styles.servicios} aria-labelledby="t-servicios">
             <h2 id="t-servicios">Nuestros servicios</h2>
             <ul className={styles.perfiles}>
-              {PERFILES.map((p) => (
+              {PERFILES.filter((p) => p.clave !== "empresas").map((p) => (
                 <li key={p.clave}>
                   <a href={`/servicios/?para=${p.clave}`} className={styles.perfil}>
                     <span className={styles.perfilTexto}>

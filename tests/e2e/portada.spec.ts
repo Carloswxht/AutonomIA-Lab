@@ -74,12 +74,12 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   for (const [nombre, clave] of [
     ["Autónomos", "autonomos"],
     ["Pymes", "pymes"],
-    ["Empresas", "empresas"],
   ])
     await expect(page.getByRole("link", { name: new RegExp(`^${nombre} `) })).toHaveAttribute(
       "href",
       `/servicios/?para=${clave}`,
     );
+  await expect(page.getByRole("link", { name: /^Empresas / })).toHaveCount(0); // 31 dic: solo Autónomos y Pymes
   const pie = page.getByRole("contentinfo");
   await expect(pie.getByRole("link", { name: "Aviso legal" })).toHaveAttribute("href", "/aviso-legal/");
   await expect(pie.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad/");
