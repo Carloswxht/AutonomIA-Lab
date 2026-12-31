@@ -10,26 +10,65 @@ const sinScrollLateral = async (page: import("@playwright/test").Page) => {
 test("la portada muestra qué hacemos, las apps, la garantía y el pie", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByLabel("autonomIA Lab").first()).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu negocio, con su propia app.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Trabaja como una gran empresa, sin pagar como una.",
+  );
   await expect(page).toHaveTitle("autonomIA Lab | Compite como los grandes");
   await expect(page.getByText("Compite como los grandes")).toHaveCount(2); // arriba y en el pie
-  await expect(page.getByText("Montada en una semana y con alguien que te responde.")).toBeVisible();
+  await expect(
+    page.getByText("Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar."),
+  ).toBeVisible();
+  for (const v of [
+    "Sabes en qué punto está todo.",
+    "Fácil desde el primer día.",
+    "Precio claro y sin permanencia.",
+    "Tus datos son tuyos.",
+    "Ayuda rápida por WhatsApp.",
+  ])
+    await expect(page.getByText(v)).toBeVisible();
+  await expect(page.getByText("Ayuda a cualquier hora")).toHaveCount(0); // hasta que funcione el asistente de IA
+  await expect(page.getByText(/Sevilla|robot|celular/)).toHaveCount(0);
   await expect(page.getByPlaceholder("Contraseña")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/34605288673\?text=/);
-  await page.getByRole("link", { name: "Ver las apps" }).click();
+  await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp" })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/34605288673\?text=/,
+  );
+  await page.getByRole("link", { name: "Ver ejemplos" }).click();
   await expect(page).toHaveURL(/#apps$/);
   await expect(page.getByRole("heading", { name: "Pruébalas ahora" })).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute("href", "https://carta.autonomialab.es");
-  await expect(page.getByRole("link", { name: "Ver la demo de Gymbro" })).toHaveAttribute("href", "https://gymbro.autonomialab.es");
-  await expect(page.getByRole("link", { name: "Ver la demo de SueloPro" })).toHaveAttribute("href", "https://suelos.autonomialab.es");
-  await expect(page.getByRole("link", { name: "Ver la demo de Turnos" })).toHaveAttribute("href", "https://turnos.autonomialab.es");
-  await expect(page.getByRole("link", { name: "Ver la demo de Fichaje" })).toHaveAttribute("href", "https://fichaje.autonomialab.es");
+  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute(
+    "href",
+    "https://carta.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Gymbro" })).toHaveAttribute(
+    "href",
+    "https://gymbro.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de SueloPro" })).toHaveAttribute(
+    "href",
+    "https://suelos.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Turnos" })).toHaveAttribute(
+    "href",
+    "https://turnos.autonomialab.es",
+  );
+  await expect(page.getByRole("link", { name: "Ver la demo de Fichaje" })).toHaveAttribute(
+    "href",
+    "https://fichaje.autonomialab.es",
+  );
   await expect(page.getByText("Desde 59 €/mes · Sin permanencia · 15 días de prueba")).toBeVisible();
   await expect(page.getByText("Pruébala", { exact: true })).toHaveCount(5);
   await expect(page.getByRole("heading", { name: "Sin letra pequeña" })).toBeVisible();
   await expect(page.getByText("Si algo falla, lo arreglamos en 24 horas")).toBeVisible();
-  for (const [nombre, clave] of [["Autónomos", "autonomos"], ["Pymes", "pymes"], ["Empresas", "empresas"]])
-    await expect(page.getByRole("link", { name: new RegExp(`^${nombre} `) })).toHaveAttribute("href", `/servicios/?para=${clave}`);
+  for (const [nombre, clave] of [
+    ["Autónomos", "autonomos"],
+    ["Pymes", "pymes"],
+    ["Empresas", "empresas"],
+  ])
+    await expect(page.getByRole("link", { name: new RegExp(`^${nombre} `) })).toHaveAttribute(
+      "href",
+      `/servicios/?para=${clave}`,
+    );
   const pie = page.getByRole("contentinfo");
   await expect(pie.getByRole("link", { name: "Aviso legal" })).toHaveAttribute("href", "/aviso-legal/");
   await expect(pie.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad/");
@@ -58,7 +97,11 @@ test("Acceso miembros lleva a entrar, solicitar acceso y recuperar", async ({ pa
 });
 
 test("las páginas legales existen con su título", async ({ page }) => {
-  for (const [ruta, titulo] of [["/aviso-legal/", "Aviso legal"], ["/privacidad/", "Política de privacidad"], ["/cookies/", "Política de cookies"]]) {
+  for (const [ruta, titulo] of [
+    ["/aviso-legal/", "Aviso legal"],
+    ["/privacidad/", "Política de privacidad"],
+    ["/cookies/", "Política de cookies"],
+  ]) {
     await page.goto(ruta);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(titulo);
     await expect(page.getByRole("contentinfo")).toBeVisible();
@@ -131,14 +174,30 @@ test("Recuperar contraseña pide un correo válido", async ({ page }) => {
 test("la página de servicios enseña los 9 servicios, los productos y lleva a WhatsApp", async ({ page }) => {
   await page.goto("/servicios/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("en tu negocio");
-  for (const t of ["Agentes de IA", "Automatizaciones", "Diagnóstico de IA", "Formación en IA", "Aplicaciones web empresariales a medida", "CRM a medida", "Páginas web profesionales", "Alojamiento y mantenimiento", "Ficha de Google y reseñas"])
+  for (const t of [
+    "Agentes de IA",
+    "Automatizaciones",
+    "Diagnóstico de IA",
+    "Formación en IA",
+    "Aplicaciones web empresariales a medida",
+    "CRM a medida",
+    "Páginas web profesionales",
+    "Alojamiento y mantenimiento",
+    "Ficha de Google y reseñas",
+  ])
     await expect(page.getByRole("heading", { name: t, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "¿Agente o automatización?" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute("href", "https://carta.autonomialab.es");
+  await expect(page.getByRole("link", { name: "Ver la demo de MultiBar" })).toHaveAttribute(
+    "href",
+    "https://carta.autonomialab.es",
+  );
   await expect(page.getByRole("heading", { name: "Pruébalas ahora" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sin letra pequeña" })).toBeVisible();
   await expect(page.getByText("Próximamente")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Pedir un diagnóstico" })).toHaveAttribute("href", /^https:\/\/wa\.me\/34605288673\?text=/);
+  await expect(page.getByRole("link", { name: "Pedir un diagnóstico" })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/34605288673\?text=/,
+  );
   await sinScrollLateral(page);
   await page.screenshot({ path: "test-results/servicios-390.png", fullPage: true });
 });
@@ -148,7 +207,9 @@ test("servicios cambia según el perfil, lo recuerda y se puede volver a la vers
   await page.getByRole("link", { name: /^Autónomos / }).click();
   await expect(page).toHaveURL(/\/servicios\/\?para=autonomos$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Haces de todo. Que lo repetitivo se haga solo.");
-  await expect(page.getByRole("group", { name: "Ver para:" }).getByRole("button", { name: "Autónomos" })).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("group", { name: "Ver para:" }).getByRole("button", { name: "Autónomos" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("h3").first()).toHaveText("Diagnóstico de IA");
   await expect(page.getByText("Para ti").first()).toBeVisible();
   await sinScrollLateral(page);
@@ -158,7 +219,10 @@ test("servicios cambia según el perfil, lo recuerda y se puede volver a la vers
   await expect(page).toHaveURL(/\?para=empresas$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("integradas en cómo ya trabajáis");
   await expect(page.locator("h3").nth(1)).toHaveText("Aplicaciones web empresariales a medida");
-  await expect(page.getByRole("link", { name: "Contactar por WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/34605288673\?text=/);
+  await expect(page.getByRole("link", { name: "Contactar por WhatsApp" })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/34605288673\?text=/,
+  );
   await page.screenshot({ path: "test-results/servicios-empresas-390.png", fullPage: true });
 
   // Sin ?para=, el móvil recuerda el último perfil.
