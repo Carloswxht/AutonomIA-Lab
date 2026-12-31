@@ -140,6 +140,26 @@
   color: var(--text);
 }
 
+.iconoCaso {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  fill: none;
+  stroke: var(--blue-bright);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.textoCaso {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .pregunta {
   display: block;
   margin-top: 4px;
@@ -188,4 +208,29 @@
 
 .asesor:active {
   transform: scale(0.97);
+}
+
+/* Cierre con el fondo de la marca, como en Autónomos (31 dic). */
+.cierre {
+  padding: 52px 0 64px;
+  border-top: 1px solid var(--border-soft);
+  text-align: center;
+}
+
+.cierre h2 {
+  max-width: 400px;
+  margin: 0 auto;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+
+.cierre .asesor {
+  padding: 16px 22px;
+  white-space: nowrap;
+}
+
+@media (max-width: 350px) {
+  .cierre .asesor {
+    white-space: normal;
+  }
 }

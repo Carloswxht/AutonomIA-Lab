@@ -74,6 +74,18 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await expect(page.getByText("Ver precios y herramientas")).toHaveCount(2);
   await expect(page.getByText("¿Trabajas por tu cuenta?")).toBeVisible();
   await expect(page.getByText("¿Tienes varios empleados?")).toBeVisible();
+  await expect(
+    page.getByText("Deja de apagar fuegos. Tu día organizado y bajo control, para que todo marche."),
+  ).toBeVisible();
+  await expect(page.getByText("Tu equipo coordinado: sabes quién hace qué y qué está hecho.")).toBeVisible();
+  // Cierre (31 dic): mismo fondo que la cabecera y su botón de WhatsApp.
+  await expect(
+    page.getByRole("heading", { name: "Tu negocio merece funcionar como el de los grandes." }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cuéntanos tu caso por WhatsApp" })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/34605288673\?text=/,
+  );
   await expect(page.getByRole("link", { name: /^Autónomos / })).toHaveAttribute("href", "/autonomos/");
   await expect(page.getByRole("link", { name: /^Pymes / })).toHaveAttribute("href", "/servicios/?para=pymes");
   await expect(page.getByRole("link", { name: /^Empresas / })).toHaveCount(0); // 31 dic: solo Autónomos y Pymes

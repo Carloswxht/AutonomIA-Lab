@@ -25,9 +25,42 @@ const VENTAJAS = [
 // «¿Cuál es tu caso?» (Carlos, 31 dic).
 // Autónomos tiene su propia página desde el 31 dic; Pymes sigue en /servicios/ con su perfil.
 const CASOS = [
-  { clave: "autonomos", href: "/autonomos/", titulo: "Autónomos", pregunta: "¿Trabajas por tu cuenta?" },
-  { clave: "pymes", href: "/servicios/?para=pymes", titulo: "Pymes", pregunta: "¿Tienes varios empleados?" },
+  {
+    clave: "autonomos",
+    href: "/autonomos/",
+    titulo: "Autónomos",
+    pregunta: "¿Trabajas por tu cuenta?",
+    texto: "Deja de apagar fuegos. Tu día organizado y bajo control, para que todo marche.",
+  },
+  {
+    clave: "pymes",
+    href: "/servicios/?para=pymes",
+    titulo: "Pymes",
+    pregunta: "¿Tienes varios empleados?",
+    texto: "Tu equipo coordinado: sabes quién hace qué y qué está hecho.",
+  },
 ];
+
+/** Iconos de línea en azul: una persona (Autónomos) y un grupo (Pymes). */
+function IconoCaso({ clave }: { clave: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.iconoCaso}>
+      {clave === "autonomos" ? (
+        <>
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+        </>
+      ) : (
+        <>
+          <circle cx="9" cy="8.5" r="3" />
+          <path d="M3 19.5c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2" />
+          <circle cx="16.5" cy="7.5" r="2.5" />
+          <path d="M15.6 12.9c.3 0 .6-.1.9-.1 2.6 0 4.5 1.7 4.5 4.3" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 // Portada (Carlos, 26 oct): primero qué hacemos y las apps para probar; el acceso de miembros pasa al pie.
 export default function Portada() {
@@ -75,8 +108,10 @@ export default function Portada() {
               {CASOS.map((c) => (
                 <li key={c.clave}>
                   <a href={c.href} className={styles.perfil}>
+                    <IconoCaso clave={c.clave} />
                     <strong>{c.titulo}</strong>
                     <span className={styles.pregunta}>{c.pregunta}</span>
+                    <span className={styles.textoCaso}>{c.texto}</span>
                     <span className={styles.verPrecios}>
                       Ver precios y herramientas <span aria-hidden="true">→</span>
                     </span>
@@ -86,6 +121,18 @@ export default function Portada() {
             </ul>
           </section>
         </div>
+
+        <section className={`fondo-marca ${styles.cierre}`} aria-labelledby="t-cierre">
+          <div className={styles.wrap}>
+            <h2 id="t-cierre">Tu negocio merece funcionar como el de los grandes.</h2>
+            <div className={styles.botones}>
+              <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                <IconoWhatsApp className={styles.whatsapp} />
+                Cuéntanos tu caso por WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );
