@@ -74,14 +74,8 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await expect(page.getByText("Ver precios y herramientas")).toHaveCount(2);
   await expect(page.getByText("¿Trabajas por tu cuenta?")).toBeVisible();
   await expect(page.getByText("¿Tienes varios empleados?")).toBeVisible();
-  for (const [nombre, clave] of [
-    ["Autónomos", "autonomos"],
-    ["Pymes", "pymes"],
-  ])
-    await expect(page.getByRole("link", { name: new RegExp(`^${nombre} `) })).toHaveAttribute(
-      "href",
-      `/servicios/?para=${clave}`,
-    );
+  await expect(page.getByRole("link", { name: /^Autónomos / })).toHaveAttribute("href", "/autonomos/");
+  await expect(page.getByRole("link", { name: /^Pymes / })).toHaveAttribute("href", "/servicios/?para=pymes");
   await expect(page.getByRole("link", { name: /^Empresas / })).toHaveCount(0); // 31 dic: solo Autónomos y Pymes
   const pie = page.getByRole("contentinfo");
   await expect(pie.getByRole("link", { name: "Aviso legal" })).toHaveAttribute("href", "/aviso-legal/");
@@ -217,9 +211,7 @@ test("la página de servicios enseña los 9 servicios, los productos y lleva a W
 });
 
 test("servicios cambia según el perfil, lo recuerda y se puede volver a la versión para todos", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: /^Autónomos / }).click();
-  await expect(page).toHaveURL(/\/servicios\/\?para=autonomos$/);
+  await page.goto("/servicios/?para=autonomos"); // desde el 31 dic la portada lleva a /autonomos/
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Haces de todo. Que lo repetitivo se haga solo.");
   await expect(
     page.getByRole("group", { name: "Ver para:" }).getByRole("button", { name: "Autónomos" }),

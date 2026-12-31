@@ -40,7 +40,10 @@ test("solicitar acceso → aprobar → ficha de un negocio", async ({ page, brow
   await expect(page).toHaveURL(/\/miembros\/$/);
   // Panel de miembros: la plataforma tiene acceso completo (las 6 secciones activas) y los paneles de cada producto.
   await expect(page.getByText("Acceso completo")).toBeVisible();
-  await expect(page.getByRole("link", { name: /MultiBar/ })).toHaveAttribute("href", "https://carta.autonomialab.es/plataforma/");
+  await expect(page.getByRole("link", { name: /MultiBar/ })).toHaveAttribute(
+    "href",
+    "https://carta.autonomialab.es/plataforma/",
+  );
   await expect(page.getByRole("link", { name: /Universidad/ })).toContainText("Activo");
   await page.screenshot({ path: "test-results/real-miembros.png", fullPage: true });
   await page.getByRole("button", { name: "Abrir menú" }).click();
