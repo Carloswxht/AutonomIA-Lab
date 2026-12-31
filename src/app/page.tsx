@@ -34,13 +34,13 @@ export default function Portada() {
   return (
     <>
       <ReenviarEnlace />
+      <div className="fondo-marca fondo-cabecera" aria-hidden="true" />
       <header className={styles.arriba}>
         <MarcaConLema />
       </header>
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.halo} aria-hidden="true" />
           <div className={`${styles.wrap} ${styles.heroDentro}`}>
             <h1>Trabaja como una gran empresa, sin pagar como una.</h1>
             <p className={styles.lema}>

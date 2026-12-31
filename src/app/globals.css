@@ -124,3 +124,31 @@ a {
   font-style: normal;
   font-display: swap;
 }
+
+/* Fondo de la imagen para compartir (og.jpg, 31 dic): negro con un brillo azul arriba en el centro, que llega
+   a azul marino #15253f, la misma intensidad que la imagen. Va en la cabecera y en el cierre de las páginas
+   públicas; el resto, negro. --alto-brillo: hasta dónde baja el brillo. */
+.fondo-marca {
+  background: radial-gradient(
+    ellipse var(--ancho-brillo, 110%) var(--alto-brillo, 560px) at 50% 0%,
+    rgba(59, 130, 246, 0.22),
+    rgba(59, 130, 246, 0) 75%
+  );
+}
+
+/* Capa de fondo de la cabecera: cubre la marca, el titular y el subtítulo, detrás del contenido. */
+.fondo-cabecera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 720px;
+  pointer-events: none;
+}
+
+/* En pantallas anchas, el brillo no se estira de lado a lado (como en la imagen). */
+@media (min-width: 820px) {
+  .fondo-marca {
+    --ancho-brillo: 900px;
+  }
+}

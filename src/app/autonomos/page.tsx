@@ -59,6 +59,7 @@ function BotonWhatsApp() {
 export default function Autonomos() {
   return (
     <>
+      <div className="fondo-marca fondo-cabecera" aria-hidden="true" />
       <header className={styles.arriba}>
         <Link href="/" aria-label="Ir a la portada">
           <MarcaConLema />
@@ -67,7 +68,6 @@ export default function Autonomos() {
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.halo} aria-hidden="true" />
           <div className={`${styles.wrap} ${styles.heroDentro}`}>
             <p className={styles.etiqueta}>Autónomos</p>
             <h1>Trabajas todo el día. Y cuando acabas, te queda el papeleo.</h1>
@@ -162,14 +162,16 @@ export default function Autonomos() {
             <h2 id="t-preguntas">Lo que más nos preguntan</h2>
             <Preguntas />
           </section>
+        </div>
 
-          <section className={`${styles.bloque} ${styles.cierre}`} aria-labelledby="t-cierre">
+        <section className={`fondo-marca ${styles.cierre}`} aria-labelledby="t-cierre">
+          <div className={styles.wrap}>
             <h2 id="t-cierre">Tu negocio merece funcionar como el de los grandes.</h2>
             <div className={styles.centro}>
               <BotonWhatsApp />
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
       </main>
 
       <a

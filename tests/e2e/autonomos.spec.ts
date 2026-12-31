@@ -84,3 +84,15 @@ test("la página de Autónomos tiene sus textos, enlaces y el pie", async ({ pag
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(extra).toBeLessThanOrEqual(0);
 });
+
+// El brillo azul de la imagen para compartir: si el navegador no acepta el degradado, no se pinta nada.
+test("la cabecera y el cierre llevan el fondo de la marca", async ({ page }) => {
+  for (const ruta of ["/", "/autonomos/"]) {
+    await page.goto(ruta);
+    const fondos = await page.evaluate(() =>
+      [...document.querySelectorAll(".fondo-marca")].map((e) => getComputedStyle(e).backgroundImage),
+    );
+    expect(fondos.length).toBe(ruta === "/" ? 1 : 2); // la portada no tiene bloque de cierre
+    for (const f of fondos) expect(f).toContain("radial-gradient");
+  }
+});
