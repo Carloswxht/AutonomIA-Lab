@@ -102,68 +102,54 @@
 }
 
 .perfiles {
-  margin: 20px 0 0;
+  margin: 8px 0 0;
   list-style: none;
   text-align: left;
 }
 
+/* Línea fina entre filas, del mismo gris que las demás líneas de la web. */
 .perfiles li + li {
-  margin-top: 10px;
+  border-top: 1px solid var(--border-soft);
 }
 
-/* «¿Cuál es tu caso?»: tarjeta entera tocable; título, pregunta y enlace azul (31 dic). */
+/* «¿Cuál es tu caso?» (31 dic): filas editoriales sin fondo, borde ni iconos; la fila entera es tocable. */
 .perfil {
   display: block;
-  padding: 18px 20px;
-  border: 1px solid var(--blue-line);
-  border-radius: 14px;
-  background: var(--blue-soft);
-  transition:
-    border-color 0.15s ease,
-    transform 0.12s ease;
+  padding: 32px 0;
 }
 
-.perfil:hover,
-.perfil:active {
-  border-color: var(--blue);
+.perfiles li:last-child .perfil {
+  padding-bottom: 8px;
 }
 
-.perfil:active {
-  transform: scale(0.98);
-}
-
-.perfil strong {
+/* Etiqueta como el lema «Compite como los grandes», en azul. */
+.etiquetaCaso {
   display: block;
-  font-family: var(--font-titulo);
-  font-size: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--text);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
 }
 
-.iconoCaso {
+.frase {
   display: block;
-  width: 30px;
-  height: 30px;
-  margin-bottom: 12px;
-  fill: none;
-  stroke: var(--blue-bright);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  margin-top: 12px;
+  font-family: var(--font-titulo);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  transition: color 0.15s ease;
 }
 
 .textoCaso {
   display: block;
   margin-top: 10px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.pregunta {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--text-dim);
 }
 
@@ -171,7 +157,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--blue-bright);
@@ -181,9 +167,16 @@
   transition: transform 0.15s ease;
 }
 
+.perfil:hover .frase,
+.perfil:active .frase,
+.perfil:focus-visible .frase {
+  color: var(--blue-bright);
+}
+
 .perfil:hover .verPrecios span,
-.perfil:active .verPrecios span {
-  transform: translateX(3px);
+.perfil:active .verPrecios span,
+.perfil:focus-visible .verPrecios span {
+  transform: translateX(5px);
 }
 
 .asesor {
