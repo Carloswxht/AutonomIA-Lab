@@ -17,16 +17,17 @@ export const metadata: Metadata = {
 const WHATSAPP = enlaceWhatsApp("Hola, me gustaría hablar con un asesor de autonomIA Lab.");
 
 const TE_SUENA = [
-  "Presupuestos perdidos entre mensajes de WhatsApp.",
+  "Vas de un lado a otro resolviendo imprevistos.",
+  "Te llaman mientras trabajas y se te olvidan cosas.",
+  "Pierdes tiempo buscando presupuestos y mensajes.",
   "No sabes bien quién te debe dinero.",
-  "Apuntas las cosas en libretas, notas y la cabeza.",
-  "Pierdes clientes por tardar en contestar.",
+  "Llegas a casa sin saber qué has dejado hecho.",
 ];
 
 const CAMBIA = [
-  "Sabes en qué punto está cada trabajo sin llamar a nadie.",
-  "Tus presupuestos y cobros, ordenados y a mano.",
-  "Más tiempo para trabajar, y para tu familia.",
+  "Empiezas sabiendo qué toca hoy.",
+  "Trabajos, clientes y citas en orden y a mano. Todo marcha.",
+  "Al acabar, sabes todo lo que has resuelto.",
 ];
 
 const PASOS = [
@@ -70,9 +71,9 @@ export default function Autonomos() {
           <section className={styles.hero}>
             <div className={`${styles.wrap} ${styles.heroDentro}`}>
               <p className={styles.etiqueta}>Autónomos</p>
-              <h1>Trabajas todo el día. Y cuando acabas, te queda el papeleo.</h1>
+              <h1>Deja de apagar fuegos todo el día.</h1>
               <p className={styles.lema}>
-                Imagina terminar la jornada con todo hecho: clientes, trabajos y cobros al día.
+                Organiza tu jornada para que todo marche. Y al acabar, sabrás todo lo que has resuelto.
               </p>
               <div className={styles.centro}>
                 <BotonWhatsApp />

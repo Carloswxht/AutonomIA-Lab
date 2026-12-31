@@ -6,16 +6,14 @@ test("la tarjeta Autónomos de la portada abre su página", async ({ page }) => 
   await page.goto("/");
   await page.getByRole("link", { name: /^Autónomos / }).click();
   await expect(page).toHaveURL(/\/autonomos\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Trabajas todo el día. Y cuando acabas, te queda el papeleo.",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Deja de apagar fuegos todo el día.");
 });
 
 test("la página de Autónomos tiene sus textos, enlaces y el pie", async ({ page }) => {
   await page.goto("/autonomos/");
   await expect(page).toHaveTitle("Autónomos — autonomIA Lab");
   await expect(
-    page.getByText("Imagina terminar la jornada con todo hecho: clientes, trabajos y cobros al día."),
+    page.getByText("Organiza tu jornada para que todo marche. Y al acabar, sabrás todo lo que has resuelto."),
   ).toBeVisible();
 
   const botones = page.getByRole("link", { name: "Cuéntanos tu caso por WhatsApp" });
@@ -36,14 +34,15 @@ test("la página de Autónomos tiene sus textos, enlaces y el pie", async ({ pag
   ])
     await expect(page.getByRole("heading", { name: t, exact: true })).toBeVisible();
   for (const t of [
-    "Presupuestos perdidos entre mensajes de WhatsApp.",
+    "Vas de un lado a otro resolviendo imprevistos.",
+    "Te llaman mientras trabajas y se te olvidan cosas.",
+    "Pierdes tiempo buscando presupuestos y mensajes.",
     "No sabes bien quién te debe dinero.",
-    "Apuntas las cosas en libretas, notas y la cabeza.",
-    "Pierdes clientes por tardar en contestar.",
+    "Llegas a casa sin saber qué has dejado hecho.",
     "No es culpa tuya. Es que nadie te ha dado las herramientas.",
-    "Sabes en qué punto está cada trabajo sin llamar a nadie.",
-    "Tus presupuestos y cobros, ordenados y a mano.",
-    "Más tiempo para trabajar, y para tu familia.",
+    "Empiezas sabiendo qué toca hoy.",
+    "Trabajos, clientes y citas en orden y a mano. Todo marcha.",
+    "Al acabar, sabes todo lo que has resuelto.",
     "Herramientas listas para usar",
     "Desde 19 €/mes",
     "Herramientas a medida",
@@ -81,6 +80,7 @@ test("la página de Autónomos tiene sus textos, enlaces y el pie", async ({ pag
     "href",
     "/entrar/",
   );
+  await expect(page.locator("body")).not.toContainText(/papeleo/i);
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(extra).toBeLessThanOrEqual(0);
 });
@@ -92,7 +92,7 @@ test("la cabecera y el cierre llevan el fondo de la marca", async ({ page }) => 
     const fondos = await page.evaluate(() =>
       [...document.querySelectorAll(".fondo-marca")].map((e) => getComputedStyle(e).backgroundImage),
     );
-    expect(fondos.length).toBe(ruta === "/" ? 1 : 2); // la portada no tiene bloque de cierre
+    expect(fondos.length).toBe(2); // cabecera y cierre
     for (const f of fondos) expect(f).toContain("radial-gradient");
   }
 });
