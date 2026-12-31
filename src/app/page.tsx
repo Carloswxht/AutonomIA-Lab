@@ -34,38 +34,39 @@ export default function Portada() {
   return (
     <>
       <ReenviarEnlace />
-      <div className="fondo-marca fondo-cabecera" aria-hidden="true" />
-      <header className={styles.arriba}>
-        <MarcaConLema />
-      </header>
-
       <main>
-        <section className={styles.hero}>
-          <div className={`${styles.wrap} ${styles.heroDentro}`}>
-            <h1>Trabaja como una gran empresa, sin pagar como una.</h1>
-            <p className={styles.lema}>
-              Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.
-            </p>
-            <div className={styles.botones}>
-              <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                <IconoWhatsApp className={styles.whatsapp} />
-                Escríbenos por WhatsApp
-              </a>
+        <div className={`fondo-marca ${styles.cabecera}`}>
+          <header className={styles.arriba}>
+            <MarcaConLema />
+          </header>
+
+          <section className={styles.hero}>
+            <div className={`${styles.wrap} ${styles.heroDentro}`}>
+              <h1>Trabaja como una gran empresa, sin pagar como una.</h1>
+              <p className={styles.lema}>
+                Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.
+              </p>
+              <div className={styles.botones}>
+                <a className={styles.asesor} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <IconoWhatsApp className={styles.whatsapp} />
+                  Escríbenos por WhatsApp
+                </a>
+              </div>
+              <ul className={styles.ventajas}>
+                {VENTAJAS.map((v) => (
+                  <li key={v.titulo}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-7" />
+                    </svg>
+                    <span>
+                      <strong>{v.titulo}</strong> {v.texto}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className={styles.ventajas}>
-              {VENTAJAS.map((v) => (
-                <li key={v.titulo}>
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg>
-                  <span>
-                    <strong>{v.titulo}</strong> {v.texto}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <div className={styles.wrap}>
           <section className={styles.servicios} aria-labelledby="t-servicios">

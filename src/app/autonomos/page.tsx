@@ -59,26 +59,27 @@ function BotonWhatsApp() {
 export default function Autonomos() {
   return (
     <>
-      <div className="fondo-marca fondo-cabecera" aria-hidden="true" />
-      <header className={styles.arriba}>
-        <Link href="/" aria-label="Ir a la portada">
-          <MarcaConLema />
-        </Link>
-      </header>
-
       <main>
-        <section className={styles.hero}>
-          <div className={`${styles.wrap} ${styles.heroDentro}`}>
-            <p className={styles.etiqueta}>Autónomos</p>
-            <h1>Trabajas todo el día. Y cuando acabas, te queda el papeleo.</h1>
-            <p className={styles.lema}>
-              Imagina terminar la jornada con todo hecho: clientes, trabajos y cobros al día.
-            </p>
-            <div className={styles.centro}>
-              <BotonWhatsApp />
+        <div className={`fondo-marca ${styles.cabecera}`}>
+          <header className={styles.arriba}>
+            <Link href="/" aria-label="Ir a la portada">
+              <MarcaConLema />
+            </Link>
+          </header>
+
+          <section className={styles.hero}>
+            <div className={`${styles.wrap} ${styles.heroDentro}`}>
+              <p className={styles.etiqueta}>Autónomos</p>
+              <h1>Trabajas todo el día. Y cuando acabas, te queda el papeleo.</h1>
+              <p className={styles.lema}>
+                Imagina terminar la jornada con todo hecho: clientes, trabajos y cobros al día.
+              </p>
+              <div className={styles.centro}>
+                <BotonWhatsApp />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <div className={styles.wrap}>
           <section className={styles.bloque} aria-labelledby="t-suena">

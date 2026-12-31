@@ -4,9 +4,13 @@
   padding: 0 24px;
 }
 
+/* ---------- Cabecera: marca y titular sobre el fondo de la marca (globals.css) ---------- */
+.cabecera {
+  border-bottom: 1px solid var(--blue-line);
+}
+
 /* ---------- Arriba: la marca ---------- */
 .arriba {
-  position: relative;
   padding-top: calc(22px + env(safe-area-inset-top));
   text-align: center;
 }
@@ -17,7 +21,6 @@
   padding: 44px 0 52px;
   text-align: center;
 }
-
 
 .heroDentro {
   position: relative;
@@ -93,9 +96,7 @@
 
 /* ---------- Nuestros servicios (lleva a /servicios/ por perfil) ---------- */
 .servicios {
-  margin-top: 0;
   padding: 40px 0 48px;
-  border-top: 1px solid var(--border-soft);
 }
 
 .servicios h2 {

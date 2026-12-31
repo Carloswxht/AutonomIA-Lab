@@ -5,8 +5,11 @@
   padding: 0 24px;
 }
 
+.cabecera {
+  border-bottom: 1px solid var(--blue-line);
+}
+
 .arriba {
-  position: relative;
   padding-top: calc(22px + env(safe-area-inset-top));
   text-align: center;
 }
@@ -283,9 +286,8 @@
 
 /* Cierre a todo lo ancho, con el fondo de la marca (más bajo: el bloque es corto). */
 .cierre {
-  --alto-brillo: 340px;
-  padding: 48px 0 60px;
-  border-top: 1px solid var(--border-soft);
+  padding: 52px 0 64px;
+  border-top: 1px solid var(--blue-line);
   text-align: center;
 }
 
@@ -329,4 +331,9 @@
   .boton {
     white-space: normal;
   }
+}
+
+/* Tras la cabecera, la primera sección no repite la raya. */
+.wrap > .bloque:first-child {
+  border-top: none;
 }
