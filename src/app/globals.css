@@ -125,8 +125,8 @@ a {
   font-display: swap;
 }
 
-/* Fondo de la marca, como la imagen para compartir (og.jpg; Carlos, 31 dic): solo un brillo azul arriba en el centro,
-   en la parte de la marca; enseguida se apaga y el resto de la página sigue en negro. */
+/* Fondo de la marca, igual que la imagen para compartir (og.jpg; Carlos, 31 dic, opción A): solo un brillo azul
+   suave arriba en el centro, detrás de la marca, en la misma proporción que la tarjeta; el resto, negro. */
 .fondo-marca {
-  background: radial-gradient(ellipse 130% 300px at 50% 0%, rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0) 75%);
+  background: radial-gradient(ellipse 200px 100px at 50% 0%, rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0) 75%);
 }
