@@ -125,15 +125,16 @@ a {
   font-display: swap;
 }
 
-/* Fondo de la imagen para compartir (og.jpg, 31 dic): bloque azul marino sólido con un brillo azul grande arriba
-   en el centro, que termina en un borde recto. Cabecera y cierre de las páginas públicas; el resto, negro. */
+/* Fondo de la marca, como la imagen para compartir (og.jpg; Carlos, 31 dic): arriba, azul marino con un brillo
+   azul grande en el centro; hacia abajo se va apagando hasta el negro del resto de la página, sin raya.
+   --alto-fondo: dónde llega ya al negro. */
 .fondo-marca {
   background:
     radial-gradient(
-      ellipse 160% 75% at 50% 0%,
-      rgba(59, 130, 246, 0.3),
-      rgba(59, 130, 246, 0.08) 55%,
-      rgba(59, 130, 246, 0) 80%
+      ellipse 170% 520px at 50% 0%,
+      rgba(59, 130, 246, 0.32),
+      rgba(59, 130, 246, 0.1) 50%,
+      rgba(59, 130, 246, 0) 75%
     ),
-    #0d1526;
+    linear-gradient(to bottom, #0d1526 0, #0d1526 35%, var(--bg) var(--alto-fondo, 100%));
 }

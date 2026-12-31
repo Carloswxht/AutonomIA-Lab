@@ -6,7 +6,7 @@
 }
 
 .cabecera {
-  border-bottom: 1px solid var(--blue-line);
+  --alto-fondo: 720px;
 }
 
 .arriba {

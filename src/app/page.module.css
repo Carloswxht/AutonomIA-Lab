@@ -6,7 +6,7 @@
 
 /* ---------- Cabecera: marca y titular sobre el fondo de la marca (globals.css) ---------- */
 .cabecera {
-  border-bottom: 1px solid var(--blue-line);
+  --alto-fondo: 720px;
 }
 
 /* ---------- Arriba: la marca ---------- */
