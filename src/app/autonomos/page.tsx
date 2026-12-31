@@ -60,7 +60,7 @@ export default function Autonomos() {
   return (
     <>
       <main>
-        <div className={`fondo-marca ${styles.cabecera}`}>
+        <div className="fondo-marca">
           <header className={styles.arriba}>
             <Link href="/" aria-label="Ir a la portada">
               <MarcaConLema />

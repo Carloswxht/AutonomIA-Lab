@@ -5,10 +5,6 @@
   padding: 0 24px;
 }
 
-.cabecera {
-  --alto-fondo: 720px;
-}
-
 .arriba {
   padding-top: calc(22px + env(safe-area-inset-top));
   text-align: center;
@@ -331,9 +327,4 @@
   .boton {
     white-space: normal;
   }
-}
-
-/* Tras la cabecera, la primera sección no repite la raya. */
-.wrap > .bloque:first-child {
-  border-top: none;
 }

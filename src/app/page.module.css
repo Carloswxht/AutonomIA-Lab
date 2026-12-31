@@ -5,10 +5,6 @@
 }
 
 /* ---------- Cabecera: marca y titular sobre el fondo de la marca (globals.css) ---------- */
-.cabecera {
-  --alto-fondo: 720px;
-}
-
 /* ---------- Arriba: la marca ---------- */
 .arriba {
   padding-top: calc(22px + env(safe-area-inset-top));
@@ -97,6 +93,7 @@
 /* ---------- Nuestros servicios (lleva a /servicios/ por perfil) ---------- */
 .servicios {
   padding: 40px 0 48px;
+  border-top: 1px solid var(--border-soft);
 }
 
 .servicios h2 {

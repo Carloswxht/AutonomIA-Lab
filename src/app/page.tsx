@@ -35,7 +35,7 @@ export default function Portada() {
     <>
       <ReenviarEnlace />
       <main>
-        <div className={`fondo-marca ${styles.cabecera}`}>
+        <div className="fondo-marca">
           <header className={styles.arriba}>
             <MarcaConLema />
           </header>
