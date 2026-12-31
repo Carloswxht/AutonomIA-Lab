@@ -1,7 +1,5 @@
-import { Apps, Garantia } from "@/components/Apps";
 import { MarcaConLema } from "@/components/Marca";
 import { enlaceWhatsApp } from "@/lib/contacto";
-import { PERFILES } from "@/lib/servicios";
 import { ReenviarEnlace } from "./ReenviarEnlace";
 import styles from "./page.module.css";
 
@@ -20,7 +18,7 @@ const WHATSAPP = enlaceWhatsApp("Hola, me gustaría hablar con un asesor de auto
 const VENTAJAS = [
   {
     titulo: "Sabes en qué punto está todo.",
-    texto: "Clientes, trabajos, empleados.",
+    texto: "Clientes, trabajos, empleados y equipos, en línea desde tu móvil.",
   },
   {
     titulo: "Fácil desde el primer día.",
@@ -29,6 +27,12 @@ const VENTAJAS = [
   { titulo: "Precio claro y sin permanencia.", texto: "Sabes lo que pagas cada mes y te vas cuando quieras." },
   { titulo: "Tus datos son tuyos.", texto: "Si un día te vas, te los llevas." },
   { titulo: "Ayuda rápida por WhatsApp.", texto: "Escríbenos y te ayudamos a resolver tus dudas." },
+];
+
+// «¿Cuál es tu caso?» (Carlos, 31 dic): cada tarjeta lleva a /servicios/ con su perfil.
+const CASOS = [
+  { clave: "autonomos", titulo: "Autónomos", pregunta: "¿Trabajas por tu cuenta?" },
+  { clave: "pymes", titulo: "Pymes", pregunta: "¿Tienes varios empleados?" },
 ];
 
 // Portada (Carlos, 26 oct): primero qué hacemos y las apps para probar; el acceso de miembros pasa al pie.
@@ -66,31 +70,20 @@ export default function Portada() {
                 </li>
               ))}
             </ul>
-            <div className={styles.botones}>
-              <a className={styles.verApps} href="#apps">
-                Ver ejemplos
-              </a>
-            </div>
           </div>
         </section>
 
         <div className={styles.wrap}>
-          <Apps />
-          <Garantia />
-
           <section className={styles.servicios} aria-labelledby="t-servicios">
-            <h2 id="t-servicios">Nuestros servicios</h2>
-            <p className={styles.nota}>Inteligencia artificial y aplicaciones a medida</p>
+            <h2 id="t-servicios">¿Cuál es tu caso?</h2>
             <ul className={styles.perfiles}>
-              {PERFILES.map((p) => (
-                <li key={p.clave}>
-                  <a href={`/servicios/?para=${p.clave}`} className={styles.perfil}>
-                    <span className={styles.perfilTexto}>
-                      <strong>{p.boton}</strong>
-                      <span>{p.detalle}</span>
-                    </span>
-                    <span className={styles.flecha} aria-hidden="true">
-                      →
+              {CASOS.map((c) => (
+                <li key={c.clave}>
+                  <a href={`/servicios/?para=${c.clave}`} className={styles.perfil}>
+                    <strong>{c.titulo}</strong>
+                    <span className={styles.pregunta}>{c.pregunta}</span>
+                    <span className={styles.verPrecios}>
+                      Ver precios y herramientas <span aria-hidden="true">→</span>
                     </span>
                   </a>
                 </li>
