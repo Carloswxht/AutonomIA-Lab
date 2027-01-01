@@ -51,7 +51,10 @@ export default function Portada() {
 
           <section className={styles.hero}>
             <div className={`${styles.wrap} ${styles.heroDentro}`}>
-              <h1>Trabaja como una gran empresa, sin pagar como una.</h1>
+              {/* Titular en dos colores (Carlos, 1 ene): el beneficio en azul. */}
+              <h1>
+                Trabaja como una gran empresa, <span className={styles.destacado}>sin pagar como una.</span>
+              </h1>
               <p className={styles.lema}>
                 Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.
               </p>

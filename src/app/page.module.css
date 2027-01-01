@@ -35,6 +35,11 @@
   font-family: var(--font-titulo);
   font-size: 1.12rem;
   line-height: 1.35;
+  /* Blanco suave (1 ene): el azul queda solo para el final del titular y el botón. */
+  color: #d7dae0;
+}
+
+.destacado {
   color: var(--blue-bright);
 }
 
