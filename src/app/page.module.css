@@ -6,8 +6,69 @@
 
 /* ---------- Cabecera: marca y titular sobre el fondo de la marca (globals.css) ---------- */
 /* ---------- Arriba: la marca ---------- */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 0;
+}
+
+.icono {
+  display: flex;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.icono img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* «Iniciar sesión»: botón secundario (el principal azul es WhatsApp), alto cómodo para el dedo. */
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(18, 19, 23, 0.7);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.entrar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--blue-bright);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.entrar:active {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entrar:hover,
+  .entrar:focus-visible {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+}
+
 .arriba {
-  padding-top: calc(22px + env(safe-area-inset-top));
+  padding-top: 14px;
   text-align: center;
 }
 

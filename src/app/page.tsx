@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MarcaConLema } from "@/components/Marca";
 import { IconoWhatsApp } from "@/components/IconoWhatsApp";
 import { enlaceWhatsApp } from "@/lib/contacto";
@@ -45,6 +46,20 @@ export default function Portada() {
       <ReenviarEnlace />
       <main>
         <div className="fondo-marca">
+          {/* Barra de arriba (Carlos, 1 ene): icono de la marca a la izquierda e «Iniciar sesión» a la derecha. */}
+          <nav className={styles.barra} aria-label="Cuenta">
+            <Link className={styles.icono} href="/" aria-label="autonomIA Lab, inicio">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/iconos/icono-pequeno.svg" alt="" width={32} height={32} />
+            </Link>
+            <Link className={styles.entrar} href="/entrar/">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="7" r="3.2" />
+                <path d="M3.8 16.6c1.1-2.9 3.5-4.4 6.2-4.4s5.1 1.5 6.2 4.4" />
+              </svg>
+              Iniciar sesión
+            </Link>
+          </nav>
           <header className={styles.arriba}>
             <MarcaConLema />
           </header>
