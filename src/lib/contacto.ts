@@ -1,5 +1,5 @@
 /** Número de WhatsApp de autonomIA Lab (formato internacional, sin "+"). */
-export const WHATSAPP = "34605288673";
+export const WHATSAPP = "34665315582";
 
 /** Enlace a WhatsApp con un mensaje ya escrito. */
 export function enlaceWhatsApp(mensaje: string): string {

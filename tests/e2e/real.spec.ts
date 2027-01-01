@@ -95,7 +95,7 @@ test("cuenta gratuita: secciones de pago cerradas y sin acceso a administración
   await expect(page.getByRole("link", { name: /Ranking/ })).toContainText("Activo");
   const universidad = page.getByRole("link", { name: /Universidad/ });
   await expect(universidad).toContainText("Subir plan");
-  await expect(universidad).toHaveAttribute("href", /^https:\/\/wa\.me\/34605288673/);
+  await expect(universidad).toHaveAttribute("href", /^https:\/\/wa\.me\/34665315582/);
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(extra).toBeLessThanOrEqual(0);
   await page.screenshot({ path: "test-results/real-miembros-gratis.png", fullPage: true });

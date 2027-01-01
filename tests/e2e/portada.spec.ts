@@ -63,7 +63,7 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   await expect(page.getByPlaceholder("Contraseña")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp" })).toHaveAttribute(
     "href",
-    /^https:\/\/wa\.me\/34605288673\?text=/,
+    /^https:\/\/wa\.me\/34665315582\?text=/,
   );
   // 31 dic (Carlos): fuera de la portada «Ver ejemplos», las apps, «Sin letra pequeña» y la frase de servicios.
   for (const fuera of [
@@ -95,7 +95,7 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Cuéntanos tu caso por WhatsApp" })).toHaveAttribute(
     "href",
-    /^https:\/\/wa\.me\/34605288673\?text=/,
+    /^https:\/\/wa\.me\/34665315582\?text=/,
   );
   await expect(page.getByRole("link", { name: /^Autónomos / })).toHaveAttribute("href", "/autonomos/");
   await expect(page.getByRole("link", { name: /^Pymes / })).toHaveAttribute("href", "/pymes/");
@@ -227,7 +227,7 @@ test("la página de servicios enseña los 9 servicios, los productos y lleva a W
   await expect(page.getByText("Próximamente")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Pedir un diagnóstico" })).toHaveAttribute(
     "href",
-    /^https:\/\/wa\.me\/34605288673\?text=/,
+    /^https:\/\/wa\.me\/34665315582\?text=/,
   );
   await sinScrollLateral(page);
   await page.screenshot({ path: "test-results/servicios-390.png", fullPage: true });
@@ -250,7 +250,7 @@ test("servicios cambia según el perfil, lo recuerda y se puede volver a la vers
   await expect(page.locator("h3").nth(1)).toHaveText("Aplicaciones web empresariales a medida");
   await expect(page.getByRole("link", { name: "Contactar por WhatsApp" })).toHaveAttribute(
     "href",
-    /^https:\/\/wa\.me\/34605288673\?text=/,
+    /^https:\/\/wa\.me\/34665315582\?text=/,
   );
   await page.screenshot({ path: "test-results/servicios-empresas-390.png", fullPage: true });
 

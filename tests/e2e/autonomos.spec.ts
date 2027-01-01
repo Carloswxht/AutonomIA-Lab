@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const WHATSAPP = /^https:\/\/wa\.me\/34605288673\?text=/;
+const WHATSAPP = /^https:\/\/wa\.me\/34665315582\?text=/;
 
 test("la tarjeta Autónomos de la portada abre su página", async ({ page }) => {
   await page.goto("/");
