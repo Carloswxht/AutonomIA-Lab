@@ -44,9 +44,12 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
   );
   await expect(page).toHaveTitle("autonomIA Lab | Compite como los grandes");
   await expect(page.getByText("Compite como los grandes")).toHaveCount(2); // arriba y en el pie
-  await expect(
-    page.getByText("Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar."),
-  ).toBeVisible();
+  const subtitulo = page.getByText("Herramientas potentes para autónomos y pymes. Hechas para tu forma de trabajar.");
+  await expect(subtitulo).toBeVisible();
+  // 1 ene: titular en dos colores («sin pagar como una.» en azul) y subtítulo en blanco suave, no en azul.
+  await expect(page.locator("h1 span")).toHaveText("sin pagar como una.");
+  await expect(page.locator("h1 span")).toHaveCSS("color", "rgb(91, 156, 255)");
+  await expect(subtitulo).toHaveCSS("color", "rgb(215, 218, 224)");
   for (const v of [
     "Sabes en qué punto está todo.",
     "Fácil desde el primer día.",
