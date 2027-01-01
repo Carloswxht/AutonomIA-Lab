@@ -30,6 +30,12 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Icono (Carlos, 31 dic; sale de scripts/icono-svg.py y scripts/iconos.mjs): favicon.ico (16, 32 y 48 px) por
+  // convención de Next en src/app/; en la pestaña, el SVG sin corchetes; en el iPhone, apple-touch-icon.
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: ["/og.jpg"] },
 };
 
