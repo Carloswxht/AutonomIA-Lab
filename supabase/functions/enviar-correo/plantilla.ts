@@ -251,7 +251,7 @@ function extra(c: Contenido, d: Datos, p: ReturnType<typeof paleta>): string {
 
 function pie(m: Marca, p: ReturnType<typeof paleta>): string {
   if (m.marca === "autonomialab")
-    return `¿Dudas? Escríbenos por WhatsApp: <a href="https://wa.me/34605288673" target="_blank" style="color:${p.tenue};text-decoration:none;">+34 605 288 673</a><br>
+    return `¿Dudas? Escríbenos por WhatsApp: <a href="https://wa.me/34665315582" target="_blank" style="color:${p.tenue};text-decoration:none;">+34 665 315 582</a><br>
       autonomIA Lab · Paneles web con IA para autónomos, pymes y empresas en España`;
   const producto = m.producto && PRODUCTOS[m.producto] ? ` · ${PRODUCTOS[m.producto]}` : "";
   return `${esc(nombreDe(m))}${producto}<br>Correo enviado por autonomIA Lab, que gestiona esta aplicación para ${esc(nombreDe(m))}.`;

@@ -74,7 +74,7 @@ def correo(preheader, etiqueta, titulo, parrafos, boton, enlace, extra_html, not
     </td></tr>
     <!-- Pie -->
     <tr><td style="padding:24px 8px 0;font-family:{CUERPO};font-size:12px;line-height:1.7;color:{APAGADO};text-align:center;">
-      ¿Dudas? Escríbenos por WhatsApp: <a href="https://wa.me/34605288673" target="_blank" style="color:{TENUE};text-decoration:none;">+34 605 288 673</a><br>
+      ¿Dudas? Escríbenos por WhatsApp: <a href="https://wa.me/34665315582" target="_blank" style="color:{TENUE};text-decoration:none;">+34 665 315 582</a><br>
       autonomIA Lab · Paneles web con IA para autónomos, pymes y empresas en España
     </td></tr>
   </table>
