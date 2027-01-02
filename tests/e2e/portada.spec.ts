@@ -43,9 +43,9 @@ test("la portada muestra qué hacemos, las apps, la garantía y el pie", async (
     "Trabaja como una gran empresa, sin pagar como una.",
   );
   await expect(page).toHaveTitle("autonomIA Lab | Compite como los grandes");
-  // 1 ene: barra de arriba con el icono (vuelve a la portada) e «Iniciar sesión», que lleva a /entrar/.
+  // 1 ene: barra de arriba con «Iniciar sesión», que lleva a /entrar/ (2 ene: sin el icono de la izquierda).
   const barra = page.getByRole("navigation", { name: "Cuenta" });
-  await expect(barra.getByRole("link", { name: "autonomIA Lab, inicio" })).toHaveAttribute("href", "/");
+  await expect(barra.getByRole("link")).toHaveCount(1);
   const entrar = barra.getByRole("link", { name: "Iniciar sesión" });
   await expect(entrar).toHaveAttribute("href", "/entrar/");
   expect((await entrar.boundingBox())!.height).toBeGreaterThanOrEqual(44);

@@ -46,12 +46,8 @@ export default function Portada() {
       <ReenviarEnlace />
       <main>
         <div className="fondo-marca">
-          {/* Barra de arriba (Carlos, 1 ene): icono de la marca a la izquierda e «Iniciar sesión» a la derecha. */}
+          {/* Barra de arriba (Carlos, 1 ene): «Iniciar sesión» a la derecha (2 ene: sin el icono de la izquierda). */}
           <nav className={styles.barra} aria-label="Cuenta">
-            <Link className={styles.icono} href="/" aria-label="autonomIA Lab, inicio">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/iconos/icono-pequeno.svg" alt="" width={32} height={32} />
-            </Link>
             <Link className={styles.entrar} href="/entrar/">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="10" cy="7" r="3.2" />

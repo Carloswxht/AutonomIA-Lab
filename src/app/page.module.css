@@ -9,22 +9,10 @@
 .barra {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   max-width: 1040px;
   margin: 0 auto;
   padding: calc(12px + env(safe-area-inset-top)) 16px 0;
-}
-
-.icono {
-  display: flex;
-  padding: 6px;
-  border-radius: 10px;
-}
-
-.icono img {
-  display: block;
-  width: 32px;
-  height: 32px;
 }
 
 /* «Iniciar sesión»: solo icono y letras, sin caja (el único botón es WhatsApp); zona de toque de 44 px. */
