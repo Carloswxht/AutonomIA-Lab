@@ -108,3 +108,73 @@ Cada entrada: qué pasó, por qué, la regla que lo evita y cómo probarlo. Las 
 - **Regla:** el nombre de la app, en grande y con su icono, arriba en todas las pantallas de su `/plataforma/`.
 - **Cómo probarlo:** en Chromium a 390 px, abrir cada pantalla de `/plataforma/` y comprobar que el nombre de la app se lee arriba y mide al menos 22 px.
 - **Dónde mirar en cada app:** los `/plataforma/` de todas las apps (MultiBar, Gymbro, SueloPro, Turnos y las que vengan).
+
+## F16 · Turnos, 27 dic 2026: una Edge Function contestaba sin recibir el archivo entero
+- **Qué pasó:** al subir un archivo de más de 2 MB, quien subía se quedaba esperando 25 s o más y no veía ningún error.
+- **Por qué:** la función veía en `content-length` que pasaba del tope y contestaba el error sin leer el cuerpo; en Supabase esa respuesta no llega. En local no se ve.
+- **Regla:** leer el cuerpo hasta el final (con un tope, sin guardarlo) antes de contestar, y probar la función ya instalada con un archivo de más del máximo.
+- **Cómo probarlo:** subir a la función instalada un archivo de 5 MB y comprobar que el error llega enseguida (en Turnos, `herramientas/prueba-logo.js`).
+- **Dónde mirar en cada app:** todas las Edge Functions que reciben archivos (`subir-logo-<tipo>` de las bases v24, iconos, fotos de obra…). En Turnos queda igual `archivos-turnos`.
+
+## F17 · Turnos, 27 dic 2026: la app se recargaba con una imagen elegida y sin guardar
+- **Qué pasó:** al elegir una foto, el móvil abre otra pantalla; al volver, la app veía que había versión nueva (F4), se recargaba y se perdía la foto elegida. Se vio al revisar; no le pasó a nadie.
+- **Por qué:** la recarga solo miraba si había una hoja abierta, no lo que estaba a medias en una página normal.
+- **Regla:** todo lo que está a medias (también en una página normal) se marca y frena la recarga por versión nueva (bases v22, punto 1).
+- **Cómo probarlo:** elegir una imagen sin guardar, simular versión nueva y volver a la app: no recarga y la imagen sigue (en Turnos, `herramientas/prueba-logo.js`).
+- **Dónde mirar en cada app:** subir el logo (bases v24), fotos de obra, y cualquier formulario con archivos.
+
+## F18 · Turnos, 28 dic 2026: el turno de noche, pasada la medianoche, parecía duplicado
+- **Qué pasó:** al cambiar el día, lo que empezó ayer y seguía en curso se juntaba con lo de hoy bajo el mismo título.
+- **Por qué:** las pantallas agrupaban por día de calendario sin tener en cuenta lo que cruza la medianoche.
+- **Regla:** lo que cruza la medianoche se enseña aparte («Ahora») hasta que termina, y toda pantalla con días se prueba también con el reloj entre las 0:00 y las 8:00.
+- **Cómo probarlo:** poner el reloj de la prueba a las 2:00 con un turno de 22:00 a 6:00 y comprobar que sale una sola vez, como en curso (en Turnos, casos v0.75 de `herramientas/prueba-conserje.js`).
+- **Dónde mirar en cada app:** Fichaje (jornadas de noche), Rutas, MultiBar (cierres de madrugada) y cualquier pantalla con días.
+
+## F19 · Turnos, 29 dic 2026: la recarga por versión nueva perdía lo escrito en una pantalla
+- **Qué pasó:** con un formulario que ocupa toda la página a medias, la recarga por versión nueva lo borraba. Se vio al revisar.
+- **Por qué:** solo se miraba si había una hoja abierta encima; cada sitio (recarga, «Atrás», menú) decidía por su cuenta si había algo a medias.
+- **Regla:** una sola función dice si hay algo a medias, y la usan la recarga, «Atrás» y el menú. Al frenar «Atrás», no apuntar una entrada nueva (`pushState` sin un toque: Chrome se la salta y el siguiente «Atrás» saca de la app), sino volver a la que había con `history.go(1)`.
+- **Cómo probarlo:** escribir en un formulario de página entera, simular versión nueva, dar «Atrás» y abrir el menú: nada se pierde (en Turnos, `herramientas/prueba-sin-guardar.js`).
+- **Dónde mirar en cada app:** todas (bases v27 y fallos F1, F4 y F7).
+
+## F20 · Turnos, 29 dic 2026: guardar en dos pasos y fallar en el segundo creaba duplicados
+- **Qué pasó:** se creaba la persona y después se guardaba su teléfono; si el número no valía, salía el error con la persona ya creada, y al corregirlo se creaba otra igual. Se vio al revisar.
+- **Por qué:** se guardaba antes de comprobarlo todo, y el segundo intento no sabía que el primero ya había creado algo.
+- **Regla:** comprobar todo antes de guardar nada y recordar el número de lo ya creado para no repetir el alta (en la cola sin red, con su identificador único, bases v28 punto 3).
+- **Cómo probarlo:** dar de alta con un dato malo en el segundo paso, corregirlo y comprobar que solo hay un alta (en Turnos, `telComunidad` en `herramientas/prueba-app.js`).
+- **Dónde mirar en cada app:** todas las altas en varios pasos (personas, clientes, obras, socios…).
+
+## F21 · Turnos, 29 dic 2026: la cabecera temblaba sola
+- **Qué pasó:** al deslizar despacio, el título fijo se encogía y crecía sin parar.
+- **Por qué:** al encogerse cambiaba el alto de la página; el navegador recolocaba el deslizamiento (`overflow-anchor`), eso contaba como «ha vuelto arriba», el título crecía y se repetía. No basta con dejar margen entre los dos puntos, y las pruebas que deslizan mucho de golpe no lo ven.
+- **Regla:** lo que se encoge arriba no cambia el alto de la página (lo que pierde se compensa debajo) y no se encoge hasta haber bajado al menos eso.
+- **Cómo probarlo:** recorrer cada pantalla deslizando de 8 en 8 píxeles y contar los cambios del título (en Turnos, `herramientas/prueba-temblor.js`).
+- **Dónde mirar en cada app:** todas las que tengan cabecera fija que se encoge (fallos F9, F10 y F12).
+
+## F22 · Turnos, 30 dic 2026: archivar borraba el pasado
+- **Qué pasó:** «archivado» era solo un sí o no: lo archivado desaparecía también de los informes de meses ya hechos y, al revés, una persona archivada seguía con sus turnos futuros. Se vio al revisar.
+- **Por qué:** el estado no guardaba desde cuándo.
+- **Regla:** archivar (o dar de baja) guarda la fecha; antes de ella todo cuenta, después nada (bases v26: sin borrar).
+- **Cómo probarlo:** archivar a alguien a mitad de mes y comprobar que el informe de ese mes y los anteriores lo incluyen y los turnos futuros no (en Turnos, `SEIS_FALLOS_OK` y `herramientas/prueba-seis-fallos.js`).
+- **Dónde mirar en cada app:** todas las bajas y archivos con informes o historial (Fichaje y su registro de jornada, SueloPro, Gymbro…).
+
+## F23 · Turnos, 30 dic 2026: dos personas guardando lo mismo, ganaba la última sin avisar
+- **Qué pasó:** si dos personas cambiaban lo mismo a la vez, la segunda pisaba a la primera en silencio. Se vio al revisar.
+- **Por qué:** al guardar no se comprobaba si el dato había cambiado desde que se abrió.
+- **Regla:** al guardar se manda también lo que se veía, y la base solo guarda si sigue igual; si no, dice qué hay ahora y quién lo cambió (bases v28, punto 4).
+- **Cómo probarlo:** abrir lo mismo en dos sesiones, guardar en las dos y comprobar que la segunda recibe el aviso (en Turnos, `herramientas/prueba-seis-fallos.js`).
+- **Dónde mirar en cada app:** todo lo que editan varias personas (cuadrantes, carta, presupuestos, correcciones de fichajes…).
+
+## F24 · Turnos, 30 dic 2026: la app decía algo que no sabía
+- **Qué pasó:** tras asignar un turno, la app decía «Juan ya lo ve en su app» sin mirar si Juan tenía cuenta. Se vio al revisar.
+- **Por qué:** el mensaje de «hecho» estaba escrito fijo, sin preguntar a la base.
+- **Regla:** un mensaje de «hecho» solo afirma lo que la base confirma (bases v22, punto 1: nunca inventar).
+- **Cómo probarlo:** repetir la acción con alguien sin cuenta y comprobar que el mensaje no afirma que lo ve (en Turnos, `herramientas/prueba-seis-fallos.js`).
+- **Dónde mirar en cada app:** todos los avisos de «enviado», «ya lo ve», «notificado»…
+
+## F25 · Turnos, 30 dic 2026: una cuenta con el correo mal escrito no se podía corregir
+- **Qué pasó:** si el acceso se daba con un correo mal escrito, la persona quedaba atada a esa cuenta. Se vio al revisar.
+- **Por qué:** el panel no dejaba cambiar el correo de un acceso.
+- **Regla:** el correo de un acceso se puede cambiar desde el panel; el de antes se apaga, no se borra (bases v26 y fallo F2).
+- **Cómo probarlo:** dar acceso con un correo mal escrito, corregirlo desde el panel y comprobar que entra con el nuevo y que el viejo ya no sirve (en Turnos, `herramientas/prueba-seis-fallos.js`).
+- **Dónde mirar en cada app:** todos los paneles que dan acceso a personas (dueño y `/plataforma/`).
