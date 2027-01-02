@@ -1,32 +1,40 @@
-// Hace los PNG y el favicon.ico del icono de autonomIA Lab a partir de los SVG de public/iconos/
-// (que salen de scripts/icono-svg.py). Uso: node scripts/iconos.mjs
+// Hace los PNG y el favicon.ico del icono de autonomIA Lab a partir de public/iconos/. Uso: node scripts/iconos.mjs
+// Icono de la app y del acceso directo (Carlos, 2 ene): «[a]» de la foto de perfil, public/iconos/icono-app.png
+// (1024 px, cuadrado entero: Android e iPhone le ponen su forma). Desde ese mismo día, también la pestaña (favicon).
 // Se dibujan con Chromium (Playwright), igual que los ve el navegador.
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const RAIZ = new URL("..", import.meta.url);
-const svg = (nombre) => readFileSync(new URL(`public/iconos/${nombre}.svg`, RAIZ), "utf8");
+const fuente = (nombre) =>
+  nombre.endsWith(".png")
+    ? `data:image/png;base64,${readFileSync(new URL(`public/iconos/${nombre}`, RAIZ)).toString("base64")}`
+    : `data:image/svg+xml;base64,${Buffer.from(readFileSync(new URL(`public/iconos/${nombre}.svg`, RAIZ))).toString("base64")}`;
 
-// [svg, tamaño, destino]. En 32 px o menos, sin corchetes (icono-pequeno) para que se vea nítido.
+// [fuente, tamaño, destino]. La marca de icono-app.png ya cae dentro de la zona segura de Android (círculo del 80 %),
+// así que sirve también de «maskable».
 const PNG = [
-  ["icono-cuadrado", 180, "public/apple-touch-icon.png"], // el iPhone le pone él las esquinas
-  ["icono", 192, "public/icon-192.png"],
-  ["icono", 512, "public/icon-512.png"],
-  ["icono-maskable", 512, "public/icon-maskable-512.png"], // Android lo recorta a su forma
+  ["icono-app.png", 180, "public/apple-touch-icon.png"], // el iPhone le pone él las esquinas
+  ["icono-app.png", 192, "public/icon-192.png"],
+  ["icono-app.png", 512, "public/icon-512.png"],
+  ["icono-app.png", 512, "public/icon-maskable-512.png"], // Android lo recorta a su forma (redondo en la mayoría)
 ];
+// Pestaña (Carlos, 2 ene: «nuestro icono es la a con los corchetes»): también el «[a]», en todos los tamaños.
+// public/favicon.svg lleva dentro ese mismo dibujo (PNG de 256 px).
 const ICO = [
-  ["icono-pequeno", 16],
-  ["icono-pequeno", 32],
-  ["icono", 48],
+  ["icono-app.png", 16],
+  ["icono-app.png", 32],
+  ["icono-app.png", 48],
 ];
 
 const navegador = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
-async function dibujar(nombre, lado) {
+// esquinas: en la pestaña, esquinas redondeadas al 22 % (como el icono anterior); además, el .ico necesita PNG con
+// transparencia (RGBA) o Next no compila.
+async function dibujar(nombre, lado, esquinas = false) {
   const pagina = await navegador.newPage({ viewport: { width: lado, height: lado }, deviceScaleFactor: 1 });
-  const datos = Buffer.from(svg(nombre)).toString("base64");
   await pagina.setContent(
-    `<style>html,body{margin:0;background:transparent}img{display:block}</style>` +
-      `<img src="data:image/svg+xml;base64,${datos}" width="${lado}" height="${lado}">`,
+    `<style>html,body{margin:0;background:transparent}img{display:block${esquinas ? ";border-radius:22%" : ""}}</style>` +
+      `<img src="${fuente(nombre)}" width="${lado}" height="${lado}">`,
   );
   await pagina.waitForFunction(() => document.images[0].complete);
   const png = await pagina.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: lado, height: lado } });
@@ -36,9 +44,16 @@ async function dibujar(nombre, lado) {
 
 for (const [nombre, lado, destino] of PNG) writeFileSync(new URL(destino, RAIZ), await dibujar(nombre, lado));
 
+const p256 = (await dibujar("icono-app.png", 256, true)).toString("base64");
+writeFileSync(
+  new URL("public/favicon.svg", RAIZ),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>autonomIA Lab</title>` +
+    `<image width="512" height="512" href="data:image/png;base64,${p256}"/></svg>\n`,
+);
+
 // ICO con PNG dentro (lo leen todos los navegadores actuales).
 const imagenes = [];
-for (const [nombre, lado] of ICO) imagenes.push([lado, await dibujar(nombre, lado)]);
+for (const [nombre, lado] of ICO) imagenes.push([lado, await dibujar(nombre, lado, true)]);
 const cabecera = Buffer.alloc(6 + 16 * imagenes.length);
 cabecera.writeUInt16LE(0, 0);
 cabecera.writeUInt16LE(1, 2);
