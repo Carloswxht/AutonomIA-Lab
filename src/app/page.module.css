@@ -6,8 +6,50 @@
 
 /* ---------- Cabecera: marca y titular sobre el fondo de la marca (globals.css) ---------- */
 /* ---------- Arriba: la marca ---------- */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 0;
+}
+
+/* «Iniciar sesión»: solo icono y letras, sin caja (el único botón es WhatsApp); zona de toque de 44 px. */
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.entrar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--blue-bright);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.entrar:active {
+  color: var(--blue-bright);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entrar:hover,
+  .entrar:focus-visible {
+    color: var(--blue-bright);
+  }
+}
+
 .arriba {
-  padding-top: calc(22px + env(safe-area-inset-top));
+  padding-top: 14px;
   text-align: center;
 }
 
