@@ -27,27 +27,22 @@
   height: 32px;
 }
 
-/* «Iniciar sesión»: botón secundario (el principal azul es WhatsApp), alto cómodo para el dedo. */
+/* «Iniciar sesión»: solo icono y letras, sin caja (el único botón es WhatsApp); zona de toque de 44 px. */
 .entrar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(18, 19, 23, 0.7);
+  padding: 0 4px;
   color: var(--text);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  transition:
-    border-color 0.15s ease,
-    background 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .entrar svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: var(--blue-bright);
   stroke-width: 1.7;
@@ -55,15 +50,13 @@
 }
 
 .entrar:active {
-  border-color: var(--blue);
-  background: var(--blue-soft);
+  color: var(--blue-bright);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .entrar:hover,
   .entrar:focus-visible {
-    border-color: var(--blue);
-    background: var(--blue-soft);
+    color: var(--blue-bright);
   }
 }
 
